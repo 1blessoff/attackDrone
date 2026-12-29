@@ -4,8 +4,7 @@
 
 Créé par **Christ Gloire Kouka**.
 
-## Jouer en ligne
-Lien du jeu : `https://attackDrone.netlify.app`
+
 
 ## Contrôles
 - **Joystick (gauche)** : déplacer le drone (haut, bas, gauche, droite)
