@@ -114,9 +114,12 @@
     }
 
     .hud-stats {
-      background-color: rgba(10, 12, 16, 0.92);
-      border: 2px solid var(--border);
-      border-radius: 8px;
+      background-color: rgba(9, 13, 20, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.35);
       padding: clamp(6px, 1.4vw, 10px) clamp(8px, 1.8vw, 14px);
       min-width: clamp(160px, 26vw, 240px);
       pointer-events: auto;
@@ -271,9 +274,9 @@
       width: clamp(82px, 13vw, 106px);
       height: clamp(82px, 13vw, 106px);
       border-radius: 50%;
-      background-color: var(--red);
+      background-color: var(--bg-black);
       color: var(--white);
-      border: 3px solid var(--bg-black);
+      border: 2px solid var(--border);
       font-family: inherit;
       font-size: clamp(12px, 1.8vw, 15px);
       font-weight: 900;
@@ -286,9 +289,9 @@
 
     #btn-fire:active,
     #btn-fire.firing {
-      background-color: var(--bg-black);
-      color: var(--white);
-      border-color: var(--red);
+      background-color: var(--white);
+      color: var(--bg-black);
+      border-color: var(--white);
       transform: scale(0.93);
     }
 
@@ -307,9 +310,12 @@
     .panel {
       width: 100%;
       max-width: 400px;
-      background-color: var(--bg-panel);
-      border: 2px solid var(--border);
-      border-radius: 10px;
+      background-color: rgba(9, 13, 20, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
       padding: clamp(20px, 4vw, 28px);
       text-align: center;
     }
@@ -317,9 +323,13 @@
     .title {
       font-size: clamp(26px, 5vw, 34px);
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       margin-bottom: 6px;
+      background: linear-gradient(180deg, #ffffff 20%, #f3c49b 75%, #e89a63 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subtitle {
@@ -385,6 +395,11 @@
       font-size: 13px;
     }
 
+    .tuto-link{
+      display:inline-block;margin-top:12px;font-size:12px;font-weight:700;
+      color:#f3c49b;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:none;font-family:inherit;
+    }
+    .tuto-link:hover{color:#ffffff}
     .help-box {
       margin-top: 16px;
       background-color: var(--bg-black);
@@ -455,11 +470,36 @@
     td.num, th.num {
       text-align: right;
     }
+    #damage-flash{position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(220,0,0,.55) 100%);opacity:0;transition:opacity .12s}
+    #combo-display{font-size:clamp(18px,3vw,26px);font-weight:900;color:#ffffff;text-shadow:0 2px 0 #000;opacity:0;transition:opacity .15s;text-align:center;line-height:1}
+    #combo-display small{display:block;font-size:10px;color:#fff;letter-spacing:.08em}
+    #boss-wrap{width:min(420px,44vw);margin:6px auto 0;background:rgba(10,12,16,.9);border:2px solid #c92a2a;border-radius:6px;padding:6px 8px}
+    #boss-wrap .blabel{font-size:10px;font-weight:900;letter-spacing:.1em;color:#ff8787;text-align:center}
+    #boss-track{height:10px;background:#2b3036;border-radius:4px;overflow:hidden;margin-top:4px;border:1px solid #868e96}
+    #boss-fill{height:100%;width:100%;background:#c92a2a;transition:width .15s}
+    .center-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+    .vignette{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.38) 100%)}
+
+    .ener-line{font-size:13px;font-weight:800;color:#f3c49b;letter-spacing:.06em;margin-bottom:12px}
+    .garage-list{text-align:left;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:46vh;overflow-y:auto;padding-right:2px}
+    .garage-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 11px}
+    .garage-name{font-size:12px;font-weight:800;letter-spacing:.04em}
+    .garage-desc{font-size:10px;color:var(--muted);margin-top:1px;line-height:1.35}
+    .garage-lvl{font-size:10px;font-weight:800;color:#f3c49b;margin-top:2px}
+    .garage-buy{flex:0 0 auto;padding:8px 11px;font-size:11px}
+    .garage-buy:disabled{opacity:.38;pointer-events:none}
+    .swatch-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+    .swatch{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
+    .swatch.selected{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+    .garage-buy.equipped{background:#fff;color:#0a0c10;border-color:#fff}
+    .garage-cat{font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--muted);margin:6px 0 0}
   </style>
 </head>
 <body>
 
   <div id="canvas-container"></div>
+  <div class="vignette"></div>
+  <div id="damage-flash"></div>
 
   <!-- HUD EN JEU -->
   <div id="hud" class="hidden">
@@ -477,11 +517,17 @@
           <span>SCORE <strong id="hud-score">0</strong></span>
           <span>NIVEAU <strong id="hud-level">1</strong></span>
         </div>
-        <div id="hud-boost" class="hidden">BOOST 45s</div>
+        <div class="hud-row" style="color:var(--muted);font-size:10px;margin-top:2px;">
+          <span>RANG <strong id="hud-rank" style="color:#fff;">—</strong></span>
+          <span id="hud-best"></span><span id="hud-ener" style="color:#f3c49b;font-weight:800;">0E</span>
+        </div>
+        <div id="hud-boost" class="hidden">BOOST 10s</div>
       </div>
 
-      <div class="top-notice-wrap">
-        <div id="top-notice"></div>
+      <div class="center-col">
+        <div class="top-notice-wrap"><div id="top-notice"></div></div>
+        <div id="combo-display">x2<small>COMBO</small></div>
+        <div id="boss-wrap" class="hidden"><div class="blabel" id="boss-label">BOSS</div><div id="boss-track"><div id="boss-fill"></div></div></div>
       </div>
 
       <button id="btn-pause" class="btn" type="button">PAUSE</button>
@@ -508,18 +554,33 @@
       <h1 class="title">ATTACK DRONE</h1>
       <p class="subtitle">Vol automatique - Combat 3D - Score infini</p>
 
-      <label for="pseudo-input" class="field-label">Pseudo obligatoire</label>
-      <input id="pseudo-input" type="text" maxlength="16" placeholder="Entrez votre pseudo" autocomplete="off" />
-      <div id="pseudo-error"></div>
+      <div id="pseudo-block">
+        <label for="pseudo-input" class="field-label">Pseudo obligatoire</label>
+        <input id="pseudo-input" type="text" maxlength="16" placeholder="Entrez votre pseudo" autocomplete="off" />
+        <div id="pseudo-error"></div>
+      </div>
+      <div id="pseudo-saved-line" class="hidden" style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;">
+        Pilote : <strong id="saved-pseudo-name" style="color:#fff;">—</strong>
+        <button type="button" id="btn-change-pseudo" style="background:none;border:none;color:#f3c49b;font-family:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 0 0 6px;">Changer</button>
+      </div>
 
+      <div class="ener-line"><span id="menu-ener">0</span> ENERGUM</div>
       <div class="btn-stack">
         <button id="btn-start" class="btn btn-lg" type="button">JOUER</button>
+        <button id="btn-garage-start" class="btn btn-lg" type="button">Garage du drone</button>
+        <button id="btn-env-start" class="btn btn-lg" type="button">Environnement : JOUR</button>
         <button id="btn-open-lb-start" class="btn btn-lg" type="button">Classement</button>
       </div>
 
-      <div class="help-box">
-        <div><strong>Controles :</strong> joystick unique (gauche/droite, haut/bas) ou ZQSD / Fleches. Bouton TIRER ou Espace.</div>
-        <div><strong>Boosts :</strong> ramassez les cubes flottants pour activer un boost pendant 45 secondes.</div>
+      <button type="button" id="tuto-link" class="tuto-link">Voir le tutoriel ▾</button>
+      <div id="tuto-box" class="help-box hidden">
+        <div><strong>Contrôles :</strong> joystick (gauche/droite, haut/bas) ou ZQSD / flèches. Bouton TIRER ou Espace.</div>
+        <div><strong>Boosts :</strong> ramasse les orbes flottantes pour un boost de 10 secondes.</div>
+        <div><strong>Combo :</strong> enchaîne les destructions pour multiplier ton score jusqu'à x5.</div>
+        <div><strong>Boss :</strong> tous les 5 niveaux — Sentinelle, Furie, Juggernaut, Fantome, Leviathan, de plus en plus coriaces. Vaincu = 15000E a 60000E</div><div><strong>Nouveaux ennemis :</strong> Tisseur violet zigzaguant (niv.4), Bombardier qui lache des bombes (niv.5), Tireur d elite au laser rapide (niv.6), Porte-drones qui deploye des mini-drones (niv.8).</div><div><strong>Garage :</strong> nouvelles personnalisations : peinture, laser, flammes, ailes carbone, viseur tactique, nitro et blindage.</div>
+        <div><strong>Garage :</strong> dépense tes Energum pour améliorer vie, puissance et gadgets.</div>
+        <div><strong>Jour / Nuit :</strong> change l'environnement dans le menu — la nuit, les ennemis sont différents.</div>
+        <div><strong>Record :</strong> pseudo et meilleur score gardés automatiquement.</div>
       </div>
 
       <p class="creator-credit">Créé par Christ Gloire Kouka</p>
@@ -535,6 +596,8 @@
         <button id="btn-resume" class="btn btn-lg" type="button">Reprendre la partie</button>
         <button id="btn-toggle-sfx" class="btn btn-lg" type="button">Son : OUI</button>
         <button id="btn-toggle-music" class="btn btn-lg" type="button">Musique : OUI</button>
+        <button id="btn-garage-pause" class="btn btn-lg" type="button">Garage du drone</button>
+        <button id="btn-env-pause" class="btn btn-lg" type="button">Environnement : JOUR</button>
         <button id="btn-open-lb-pause" class="btn btn-lg" type="button">Classement</button>
         <button id="btn-quit" class="btn btn-lg" type="button">Quitter le jeu</button>
       </div>
@@ -560,6 +623,18 @@
         </table>
       </div>
       <button id="btn-close-lb" class="btn btn-lg" type="button">Retour</button>
+    </div>
+  </div>
+
+  <!-- GARAGE -->
+  <div id="garage-overlay" class="overlay hidden">
+    <div class="panel" style="max-width:440px;">
+      <h2 class="title" style="font-size:24px;">GARAGE</h2>
+      <p class="subtitle">Améliore ton drone avec tes Energum</p>
+      <div class="ener-line"><span id="garage-ener">0</span> ENERGUM</div>
+      <div id="garage-list" class="garage-list"></div>
+      <p class="subtitle" style="margin-bottom:12px;">Gagne des Energum en détruisant des ennemis.<br>Boss vaincu = <strong style="color:#f3c49b;">15000E</strong></p>
+      <button id="btn-close-garage" class="btn btn-lg" type="button">Retour</button>
     </div>
   </div>
 
@@ -603,9 +678,7 @@
             const AC = window.AudioContext || window.webkitAudioContext;
             if (AC) this.ctx = new AC();
           }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume();
-          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
         } catch (e) {}
       },
       tone(freq, dur, type, vol, endFreq) {
@@ -616,18 +689,96 @@
           const gain = this.ctx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, now);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
           gain.gain.setValueAtTime(vol, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + dur);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + dur);
         } catch (e) {}
       },
-      shoot() { if (this.sfxEnabled) this.tone(760, 0.1, 'sawtooth', 0.055, 220); },
-      hit() { if (this.sfxEnabled) this.tone(170, 0.16, 'square', 0.085, 60); },
-      explode() { if (this.sfxEnabled) this.tone(140, 0.25, 'sawtooth', 0.095, 35); },
+      noise(dur, vol, filterFreq) {
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+          const buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          const src = this.ctx.createBufferSource(); src.buffer = buffer;
+          const filt = this.ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = filterFreq || 1800;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          src.connect(filt); filt.connect(gain); gain.connect(this.ctx.destination);
+          src.start(now);
+        } catch (e) {}
+      },
+      shoot() {
+        if (!this.sfxEnabled) return;
+        this.tone(980, 0.09, 'sawtooth', 0.045, 240);
+        this.noise(0.05, 0.02, 3200);
+      },
+      enemyShoot() {
+        if (!this.sfxEnabled) return;
+        this.tone(420, 0.12, 'square', 0.03, 140);
+      },
+      hit() {
+        if (!this.sfxEnabled) return;
+        this.tone(170, 0.16, 'square', 0.08, 60);
+        this.noise(0.1, 0.05, 900);
+      },
+      explode() {
+        if (!this.sfxEnabled) return;
+        this.tone(140, 0.28, 'sawtooth', 0.09, 35);
+        this.noise(0.25, 0.09, 700);
+      },
+      explodeBig() {
+        if (!this.sfxEnabled) return;
+        this.tone(110, 0.55, 'sawtooth', 0.13, 28);
+        this.tone(65, 0.6, 'sine', 0.16, 32);
+        this.noise(0.5, 0.13, 500);
+        setTimeout(() => { this.noise(0.3, 0.08, 1100); this.tone(220, 0.2, 'square', 0.05, 60); }, 90);
+        setTimeout(() => { this.noise(0.35, 0.07, 700); }, 210);
+      },
+      bossAlarm() {
+        if (!this.sfxEnabled) return;
+        this.tone(880, 0.16, 'square', 0.05);
+        setTimeout(() => this.tone(880, 0.16, 'square', 0.05), 220);
+        setTimeout(() => this.tone(660, 0.28, 'square', 0.055), 440);
+      },
+      bossShootSound(type) {
+        if (!this.sfxEnabled) return;
+        if (type === 'fury') {
+          this.tone(1200, 0.08, 'sawtooth', 0.04, 500);
+          this.tone(1500, 0.07, 'sawtooth', 0.03, 700);
+        } else if (type === 'juggernaut') {
+          this.tone(180, 0.22, 'sawtooth', 0.1, 70);
+          this.noise(0.18, 0.08, 600);
+        } else if (type === 'phantom') {
+          this.tone(1400, 0.18, 'sine', 0.05, 500);
+          setTimeout(() => this.tone(1100, 0.14, 'sine', 0.04, 420), 70);
+        } else if (type === 'leviathan') {
+          this.tone(320, 0.3, 'sawtooth', 0.09, 90);
+          this.tone(640, 0.22, 'square', 0.045, 180);
+          this.noise(0.22, 0.06, 900);
+        } else {
+          this.tone(300, 0.18, 'square', 0.07, 110);
+          this.noise(0.12, 0.05, 1400);
+        }
+      },
+      bossHit() {
+        if (!this.sfxEnabled) return;
+        this.tone(240, 0.07, 'square', 0.035, 120);
+        this.noise(0.05, 0.025, 2000);
+      },
+      enemySpecialShoot(type) {
+        if (!this.sfxEnabled) return;
+        if (type === 'sniper') this.tone(1600, 0.16, 'sawtooth', 0.05, 300);
+        else if (type === 'bomber') this.tone(260, 0.2, 'triangle', 0.06, 130);
+        else if (type === 'weaver') this.tone(700, 0.1, 'square', 0.035, 350);
+        else if (type === 'carrier') this.tone(200, 0.24, 'sawtooth', 0.055, 90);
+        else this.enemyShoot();
+      },
       boost() {
         if (!this.sfxEnabled) return;
         this.tone(523, 0.1, 'triangle', 0.08);
@@ -642,13 +793,17 @@
       },
       startMusic() {
         if (this.musicTimer) return;
-        const seq = [110, 110, 130.8, 110, 146.8, 130.8, 98, 110];
+        // Musique d'action légère : basse pulsante + arpège aigu, en boucle
+        const bassSeq = [55, 55, 55, 55, 65.4, 55, 49, 55];
+        const arpSeq  = [440, 523.3, 659.3, 880, 659.3, 523.3, 587.3, 783.9];
         this.musicTimer = setInterval(() => {
           if (!this.musicEnabled || !STATE.started || STATE.paused || STATE.gameOver || !this.ctx) return;
-          const n = seq[this.step % seq.length];
-          this.tone(n, 0.18, 'triangle', 0.032);
+          const i = this.step % 8;
+          this.tone(bassSeq[i], 0.16, 'triangle', 0.05);
+          this.tone(arpSeq[i], 0.12, 'sine', 0.022);
+          if (i % 2 === 0) this.noise(0.04, 0.012, 6000);
           this.step++;
-        }, 280);
+        }, 210);
       }
     };
 
@@ -656,13 +811,17 @@
     // ETAT DU JEU & CONSTANTES
     // =========================================================================
     const LB_KEY = 'attack_drone_leaderboard_v1';
+    const PSEUDO_KEY = 'attack_drone_pseudo_v1';
+    const ENER_KEY = 'attack_drone_ener_v1';
+    const GARAGE_KEY = 'attack_drone_garage_v1';
+    const ENV_KEY = 'attack_drone_env_v1';
     const BOUNDS = { x: 16, yMin: 2.2, yMax: 13.5 };
-    const BOOST_DURATION = 45;
+    const BOOST_DURATION = 10;
     const BOOST_TYPES = [
-      { id: 'DOUBLE', label: 'DOUBLE TIR', color: 0x1971c2, css: '#1971c2' },
-      { id: 'RAPID', label: 'CADENCE RAPIDE', color: 0xe8590c, css: '#e8590c' },
-      { id: 'SHIELD', label: 'BOUCLIER', color: 0x9c36b5, css: '#9c36b5' },
-      { id: 'REPAIR', label: 'REPARATION', color: 0x2b8a3e, css: '#2b8a3e' }
+      { id: 'DOUBLE', label: 'DOUBLE TIR', color: 0x1971c2, css: '#1971c2', icon: 'x2', light: 0x74c0fc },
+      { id: 'RAPID', label: 'CADENCE RAPIDE', color: 0xe8590c, css: '#e8590c', icon: 'RAP', light: 0xffb36b },
+      { id: 'SHIELD', label: 'BOUCLIER', color: 0x9c36b5, css: '#9c36b5', icon: 'SHD', light: 0xd0a6ff },
+      { id: 'REPAIR', label: 'REPARATION', color: 0x2b8a3e, css: '#2b8a3e', icon: '+', light: 0x8ce99a }
     ];
 
     const STATE = {
@@ -684,7 +843,20 @@
       noticeTimer: 0,
       forwardSpeed: 38,
       time: 0,
-      lbReturnTo: 'start'
+      lbReturnTo: 'start',
+      combo: 0,
+      comboTimer: 0,
+      comboMult: 1,
+      prevBest: 0,
+      recordNotified: false,
+      boss: null,
+      shake: 0,
+      kills: 0,
+      ener: 0,
+      envMode: 'day',
+      bossCount: 0,
+      garageReturn: 'start',
+      garage: { vie: 0, power: 0, cadence: 0, magnet: 0, regen: 0, shield: 0, turbo: 0, paint: 0, laser: 0, reactors: 0, carbon: 0, sight: 0, nitro: 0, armor: 0 }
     };
 
     const keys = {};
@@ -700,6 +872,11 @@
     let playerBolts = [];
     let enemyBolts = [];
     let particles = [];
+    let clouds = [];
+    let playerMats = {};
+    let nitroTimer = 0; // materiaux du vaisseau joueur (personnalisation)
+    let sunLight, hemiLight, ambLight;
+    let skyDomeMat, skyDayTex, skyNightTex, starsMat, moonSprite, glowSprite, domeMatRef, groundMatRef, laneMatRef, planetMatRef;
 
     // =========================================================================
     // INITIALISATION SCENE 3D
@@ -707,8 +884,14 @@
     function initScene() {
       const container = document.getElementById('canvas-container');
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x9fb8c7);
-      scene.fog = new THREE.Fog(0x9fb8c7, 45, 195);
+      // Ciel dégradé coucher de soleil
+      const skyCanvas = document.createElement('canvas'); skyCanvas.width = 2; skyCanvas.height = 512;
+      const sg = skyCanvas.getContext('2d'); const grad = sg.createLinearGradient(0,0,0,512);
+      grad.addColorStop(0,'#2b4a73'); grad.addColorStop(0.45,'#7aa5c4'); grad.addColorStop(0.72,'#f2b880'); grad.addColorStop(1,'#e8833a');
+      sg.fillStyle = grad; sg.fillRect(0,0,2,512);
+      const skyTex = new THREE.CanvasTexture(skyCanvas);
+      scene.background = new THREE.Color(0xe8a87c);
+      scene.fog = new THREE.Fog(0xeaa87e, 60, 265);
 
       camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 280);
       camera.position.set(0, 9.5, 15);
@@ -718,11 +901,15 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.28;
+      renderer.outputEncoding = THREE.sRGBEncoding;
       container.appendChild(renderer.domElement);
 
-      scene.add(new THREE.HemisphereLight(0xeef4f8, 0x3f4c36, 0.85));
-      const sun = new THREE.DirectionalLight(0xfff5e0, 1.15);
-      sun.position.set(28, 52, 24);
+      hemiLight = new THREE.HemisphereLight(0x8fa5cc, 0xb07a56, 0.75); scene.add(hemiLight);
+      ambLight = new THREE.AmbientLight(0xf2b98a, 0.28); scene.add(ambLight);
+      const sun = new THREE.DirectionalLight(0xffb36b, 1.35);
+      sun.position.set(-35, 20, -45);
       sun.castShadow = true;
       sun.shadow.mapSize.width = 1024;
       sun.shadow.mapSize.height = 1024;
@@ -733,9 +920,11 @@
       sun.shadow.camera.top = 45;
       sun.shadow.camera.bottom = -45;
       scene.add(sun);
+      sunLight = sun;
 
       buildEnvironment();
       buildPlayerDrone();
+      buildSkyDecor();
 
       window.addEventListener('resize', onResize);
       window.addEventListener('keydown', onKeyDown);
@@ -745,76 +934,210 @@
       setupControls();
     }
 
+    function makeSkyTexture(night) {
+      const cvs = document.createElement('canvas'); cvs.width = 1024; cvs.height = 512;
+      const g = cvs.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 512);
+      if (night) {
+        grad.addColorStop(0, '#0a1428'); grad.addColorStop(0.38, '#1d2f4d');
+        grad.addColorStop(0.62, '#4a5a7d'); grad.addColorStop(0.82, '#c97e63'); grad.addColorStop(1, '#e8a87c');
+      } else {
+        grad.addColorStop(0, '#2f6fb4'); grad.addColorStop(0.42, '#6fa8dc');
+        grad.addColorStop(0.68, '#a8c8e8'); grad.addColorStop(0.86, '#f2d3a0'); grad.addColorStop(1, '#f7c08a');
+      }
+      g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
+      if (night) {
+        for (let i = 0; i < 1100; i++) {
+          const y = Math.pow(Math.random(), 1.5) * 320;
+          g.fillStyle = 'rgba(255,255,255,' + (0.3 + Math.random() * 0.7).toFixed(2) + ')';
+          const r = Math.random() < 0.08 ? 1.8 : 1.0;
+          g.fillRect(Math.random() * 1024, y, r, r);
+        }
+      } else {
+        // Nuages blancs doux du jour
+        for (let i = 0; i < 46; i++) {
+          const cx = Math.random() * 1024, cy = 30 + Math.random() * 230, cw = 60 + Math.random() * 150;
+          const cg = g.createRadialGradient(cx, cy, 4, cx, cy, cw);
+          cg.addColorStop(0, 'rgba(255,255,255,0.55)'); cg.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = cg; g.beginPath(); g.ellipse(cx, cy, cw, cw * 0.32, 0, 0, Math.PI * 2); g.fill();
+        }
+      }
+      return new THREE.CanvasTexture(cvs);
+    }
+
+    function applyEnvironment(mode) {
+      STATE.envMode = (mode === 'night') ? 'night' : 'day';
+      const night = STATE.envMode === 'night';
+      try { localStorage.setItem(ENV_KEY, STATE.envMode); } catch (e) {}
+      if (skyDomeMat && skyDayTex && skyNightTex) { skyDomeMat.map = night ? skyNightTex : skyDayTex; skyDomeMat.needsUpdate = true; }
+      if (starsMat) starsMat.opacity = night ? 0.95 : 0.10;
+      if (moonSprite) moonSprite.material.opacity = night ? 1 : 0.4;
+      if (planetMatRef) planetMatRef.opacity = night ? 1 : 0.55;
+      if (glowSprite) { glowSprite.material.opacity = night ? 0.16 : 0.55; glowSprite.position.set(night ? -55 : -30, night ? 14 : 42, -205); }
+      if (domeMatRef) domeMatRef.emissiveIntensity = night ? 0.9 : 0.3;
+      if (scene && scene.fog) {
+        scene.fog.color.setHex(night ? 0x39466a : 0xeac9a2);
+        scene.fog.near = night ? 45 : 60; scene.fog.far = night ? 225 : 265;
+      }
+      if (hemiLight) { hemiLight.color.setHex(night ? 0x5a6f9e : 0xbcd7f2); hemiLight.groundColor.setHex(night ? 0x4a3f52 : 0xc99a70); hemiLight.intensity = night ? 0.42 : 0.95; }
+      if (ambLight) ambLight.intensity = night ? 0.14 : 0.3;
+      if (sunLight) {
+        sunLight.color.setHex(night ? 0x9db8e8 : 0xffd9a8);
+        sunLight.intensity = night ? 0.5 : 1.65;
+        sunLight.position.set(night ? 30 : -35, night ? 45 : 38, night ? -30 : -45);
+      }
+      if (groundMatRef) groundMatRef.color.setHex(night ? 0x7d6f8f : 0xe8b48c);
+      if (laneMatRef) laneMatRef.color.setHex(night ? 0x8d7d9b : 0xecc096);
+      if (renderer) renderer.toneMappingExposure = night ? 1.08 : 1.3;
+      const label = night ? 'Environnement : NUIT' : 'Environnement : JOUR';
+      ['btn-env-start','btn-env-pause'].forEach(function(id){ const b = document.getElementById(id); if (b) b.textContent = label; });
+    }
+
+    function toggleEnvironment() {
+      applyEnvironment(STATE.envMode === 'night' ? 'day' : 'night');
+      showNotice(STATE.envMode === 'night' ? 'MODE NUIT' : 'MODE JOUR', 1.4);
+    }
+
+    function buildSkyDecor() {
+      // Dôme céleste : deux textures (jour réaliste / nuit étoilée)
+      skyDayTex = makeSkyTexture(false);
+      skyNightTex = makeSkyTexture(true);
+      skyDomeMat = new THREE.MeshBasicMaterial({ map: STATE.envMode === 'night' ? skyNightTex : skyDayTex, side: THREE.BackSide, fog: false });
+      const skyDome = new THREE.Mesh(new THREE.SphereGeometry(248, 32, 16), skyDomeMat);
+      scene.add(skyDome);
+
+      // Étoiles scintillantes en 3D
+      const starPos = [];
+      for (let i = 0; i < 700; i++) {
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.random() * Math.PI * 0.42;
+        const R = 238;
+        starPos.push(R * Math.sin(ph) * Math.cos(th), R * Math.cos(ph) + 10, R * Math.sin(ph) * Math.sin(th));
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.9, fog: false }));
+      starsMat = stars.material;
+      scene.add(stars);
+
+      // Lune croissante (sprite)
+      const moonCvs = document.createElement('canvas'); moonCvs.width = moonCvs.height = 256;
+      const mg = moonCvs.getContext('2d');
+      const mgrad = mg.createRadialGradient(110, 110, 20, 128, 128, 110);
+      mgrad.addColorStop(0, '#fdf6e3'); mgrad.addColorStop(1, '#cfd6e4');
+      mg.fillStyle = mgrad; mg.beginPath(); mg.arc(128, 128, 105, 0, Math.PI * 2); mg.fill();
+      mg.globalCompositeOperation = 'destination-out';
+      mg.beginPath(); mg.arc(172, 104, 92, 0, Math.PI * 2); mg.fill();
+      const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(moonCvs), transparent: true, fog: false, depthWrite: false }));
+      moon.position.set(-46, 88, -215); moon.scale.set(30, 30, 1); moonSprite = moon; scene.add(moon);
+
+      // Petite planète lointaine
+      const planet = new THREE.Mesh(new THREE.SphereGeometry(4.2, 24, 18), new THREE.MeshBasicMaterial({ color: 0xd8c9b8, fog: false, transparent: true }));
+      planetMatRef = planet.material;
+      planet.position.set(16, 62, -220); scene.add(planet);
+
+      // Halo du soleil couchant à l'horizon
+      const glowCvs = document.createElement('canvas'); glowCvs.width = glowCvs.height = 256;
+      const gg = glowCvs.getContext('2d');
+      const rgrad = gg.createRadialGradient(128, 128, 4, 128, 128, 128);
+      rgrad.addColorStop(0, 'rgba(255,214,150,0.95)'); rgrad.addColorStop(0.35, 'rgba(255,150,80,0.55)'); rgrad.addColorStop(1, 'rgba(255,120,60,0)');
+      gg.fillStyle = rgrad; gg.fillRect(0, 0, 256, 256);
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCvs), transparent: true, fog: false, depthWrite: false }));
+      glow.position.set(-55, 14, -205); glow.scale.set(150, 85, 1); glowSprite = glow; scene.add(glow);
+
+      // Montagnes lointaines mauves
+      const mMat = new THREE.MeshStandardMaterial({ color: 0x8a6a72, roughness: 1, flatShading: true, fog: false });
+      const mMat2 = new THREE.MeshStandardMaterial({ color: 0x6f5f78, roughness: 1, flatShading: true, fog: false });
+      [[-95, -185, 30, mMat], [95, -190, 36, mMat2], [-140, -175, 22, mMat2], [140, -180, 26, mMat], [-20, -198, 24, mMat]].forEach(function (cfg) {
+        const m = new THREE.Mesh(new THREE.ConeGeometry(cfg[2] * 1.15, cfg[2], 6), cfg[3]);
+        m.position.set(cfg[0], cfg[2] / 2 - 3, cfg[1]); scene.add(m);
+      });
+
+      // ÉNORME DÔME-VILLE à l'horizon (comme sur l'image)
+      const domeCvs = document.createElement('canvas'); domeCvs.width = 512; domeCvs.height = 256;
+      const dg = domeCvs.getContext('2d');
+      dg.fillStyle = '#3d4a63'; dg.fillRect(0, 0, 512, 256);
+      for (let y = 18; y < 250; y += 13) {
+        dg.fillStyle = 'rgba(255,255,255,0.10)'; dg.fillRect(0, y, 512, 1);
+        for (let x = Math.random() * 20; x < 512; x += 7 + Math.random() * 14) {
+          if (Math.random() < 0.55) { dg.fillStyle = 'rgba(255,190,120,' + (0.35 + Math.random() * 0.6).toFixed(2) + ')'; dg.fillRect(x, y + 3, 3, 2); }
+        }
+      }
+      const domeTex = new THREE.CanvasTexture(domeCvs);
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(52, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2),
+        new THREE.MeshStandardMaterial({ map: domeTex, emissive: 0xffb36b, emissiveMap: domeTex, emissiveIntensity: 0.38, metalness: 0.55, roughness: 0.45, fog: false })
+      );
+      dome.position.set(62, -2, -195); domeMatRef = dome.material; scene.add(dome);
+      const domeBase = new THREE.Mesh(new THREE.CylinderGeometry(54, 57, 7, 36), new THREE.MeshStandardMaterial({ color: 0x2e3648, roughness: 0.8, fog: false }));
+      domeBase.position.set(62, 1.5, -195); scene.add(domeBase);
+
+      // Ville silhouette à gauche de l'horizon
+      const cityMat = new THREE.MeshStandardMaterial({ color: 0x2c3242, roughness: 0.9, fog: false });
+      for (let i = 0; i < 46; i++) {
+        const h = 2 + Math.random() * 9;
+        const b = new THREE.Mesh(new THREE.BoxGeometry(2 + Math.random() * 4, h, 2 + Math.random() * 3), cityMat);
+        b.position.set(-105 + Math.random() * 85, h / 2, -178 - Math.random() * 14);
+        scene.add(b);
+        if (i % 9 === 0) {
+          const spire = new THREE.Mesh(new THREE.ConeGeometry(0.8, 7, 6), cityMat);
+          spire.position.set(b.position.x, h + 3.5, b.position.z); scene.add(spire);
+        }
+      }
+    }
+
     function buildEnvironment() {
-      // Sol agricole plat vert et bandes jaunes
-      const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(240, 320),
-        new THREE.MeshStandardMaterial({ color: 0x4b5f41, roughness: 0.95 })
-      );
-      ground.rotation.x = -Math.PI / 2;
-      ground.position.set(0, 0, -90);
-      ground.receiveShadow = true;
-      scene.add(ground);
+      // Texture de sable balayée par le vent
+      const sandCvs = document.createElement('canvas'); sandCvs.width = sandCvs.height = 512;
+      const sg2 = sandCvs.getContext('2d');
+      sg2.fillStyle = '#cf9a76'; sg2.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 26; i++) { const gx = Math.random()*512, gy = Math.random()*512, gr = 30+Math.random()*90; const rg = sg2.createRadialGradient(gx,gy,4,gx,gy,gr); rg.addColorStop(0, Math.random()<0.5?'rgba(255,215,180,0.13)':'rgba(130,85,55,0.12)'); rg.addColorStop(1,'rgba(0,0,0,0)'); sg2.fillStyle = rg; sg2.beginPath(); sg2.arc(gx,gy,gr,0,Math.PI*2); sg2.fill(); }
+      for (let i = 0; i < 2600; i++) {
+        sg2.fillStyle = Math.random() < 0.5 ? 'rgba(255,220,190,0.16)' : 'rgba(140,90,60,0.14)';
+        sg2.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 8, 1.4);
+      }
+      for (let i = 0; i < 60; i++) {
+        sg2.strokeStyle = 'rgba(255,205,170,0.20)'; sg2.lineWidth = 1 + Math.random() * 2;
+        const y = Math.random() * 512; sg2.beginPath(); sg2.moveTo(Math.random() * 200, y); sg2.lineTo(300 + Math.random() * 212, y + (Math.random() * 8 - 4)); sg2.stroke();
+      }
+      const sandTex = new THREE.CanvasTexture(sandCvs);
+      sandTex.wrapS = sandTex.wrapT = THREE.RepeatWrapping; sandTex.repeat.set(14, 14);
 
-      const yellowFieldLeft = new THREE.Mesh(
-        new THREE.PlaneGeometry(60, 320),
-        new THREE.MeshStandardMaterial({ color: 0xa68f2d, roughness: 0.95 })
-      );
-      yellowFieldLeft.rotation.x = -Math.PI / 2;
-      yellowFieldLeft.position.set(-55, 0.01, -90);
-      scene.add(yellowFieldLeft);
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), new THREE.MeshStandardMaterial({ map: sandTex, color: 0xe0aa84, roughness: 1 }));
+      ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -110); ground.receiveShadow = true; groundMatRef = ground.material; scene.add(ground);
 
-      const yellowFieldRight = new THREE.Mesh(
-        new THREE.PlaneGeometry(60, 320),
-        new THREE.MeshStandardMaterial({ color: 0xa68f2d, roughness: 0.95 })
-      );
-      yellowFieldRight.rotation.x = -Math.PI / 2;
-      yellowFieldRight.position.set(55, 0.01, -90);
-      scene.add(yellowFieldRight);
+      // Piste désertique centrale plus claire
+      const lane = new THREE.Mesh(new THREE.PlaneGeometry(36, 420), new THREE.MeshStandardMaterial({ color: 0xdcae8a, roughness: 1 }));
+      lane.rotation.x = -Math.PI / 2; lane.position.set(0, 0.02, -110); lane.receiveShadow = true; laneMatRef = lane.material; scene.add(lane);
 
-      const lane = new THREE.Mesh(
-        new THREE.PlaneGeometry(38, 320),
-        new THREE.MeshStandardMaterial({ color: 0x3f5037, roughness: 0.95 })
-      );
-      lane.rotation.x = -Math.PI / 2;
-      lane.position.set(0, 0.02, -90);
-      lane.receiveShadow = true;
-      scene.add(lane);
 
-      groundGrid = new THREE.GridHelper(240, 48, 0x2b3626, 0x2f3c2a);
-      groundGrid.position.set(0, 0.05, -80);
-      scene.add(groundGrid);
+      const rockMat = new THREE.MeshStandardMaterial({ color: 0x8a6a58, roughness: 1, flatShading: true });
+      const spireMat = new THREE.MeshStandardMaterial({ color: 0x6e5a63, roughness: 1, flatShading: true });
+      const ruinMat = new THREE.MeshStandardMaterial({ color: 0x7a6a5e, roughness: 0.95 });
 
-      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3b2e, roughness: 0.9 });
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x2b4d2c, roughness: 0.9 });
-      const pillarMat = new THREE.MeshStandardMaterial({ color: 0x495057, roughness: 0.7 });
-
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 38; i++) {
         const side = i % 2 === 0 ? -1 : 1;
-        const x = side * (22 + Math.random() * 28);
+        const x = side * (24 + Math.random() * 46);
         const z = -i * 6.5 - Math.random() * 4;
         const obj = new THREE.Group();
-
-        if (i % 4 === 0) {
-          const h = 4 + Math.random() * 7;
-          const p = new THREE.Mesh(new THREE.BoxGeometry(2.2, h, 2.2), pillarMat);
-          p.position.y = h / 2;
-          p.castShadow = true;
-          obj.add(p);
+        const kind = i % 3;
+        if (kind === 0) {
+          const h = 5 + Math.random() * 9;
+          const sp = new THREE.Mesh(new THREE.ConeGeometry(1.6 + Math.random() * 1.4, h, 6), spireMat);
+          sp.position.y = h / 2; sp.castShadow = true; obj.add(sp);
+        } else if (kind === 1) {
+          const h = 3 + Math.random() * 5;
+          const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.3, h, 8), ruinMat);
+          pil.position.y = h / 2; pil.castShadow = true; obj.add(pil);
         } else {
-          const tr = new THREE.Mesh(new THREE.BoxGeometry(1.1, 3.2, 1.1), trunkMat);
-          tr.position.y = 1.6;
-          tr.castShadow = true;
-          obj.add(tr);
-          const lf = new THREE.Mesh(new THREE.BoxGeometry(3.8, 3.4, 3.8), leafMat);
-          lf.position.y = 4.6;
-          lf.castShadow = true;
-          obj.add(lf);
+          for (let k = 0; k < 3; k++) {
+            const r = new THREE.Mesh(new THREE.DodecahedronGeometry(1 + Math.random() * 1.6, 0), rockMat);
+            r.position.set((Math.random() - 0.5) * 3, 0.8 + Math.random(), (Math.random() - 0.5) * 3);
+            r.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+            r.castShadow = true; obj.add(r);
+          }
         }
-
-        obj.position.set(x, 0, z);
-        scene.add(obj);
-        scrollItems.push(obj);
+        obj.position.set(x, 0, z); scene.add(obj); scrollItems.push(obj);
       }
     }
 
@@ -823,57 +1146,63 @@
       droneBody = new THREE.Group();
       droneGroup.add(droneBody);
 
-      const matGrey = new THREE.MeshStandardMaterial({ color: 0x6c757d, roughness: 0.5, metalness: 0.35 });
-      const matBlack = new THREE.MeshStandardMaterial({ color: 0x181c22, roughness: 0.45, metalness: 0.5 });
-      const matOrange = new THREE.MeshStandardMaterial({ color: 0xe8590c, emissive: 0xe8590c, emissiveIntensity: 1.5 });
-      const matViolet = new THREE.MeshStandardMaterial({ color: 0x9c36b5, emissive: 0x9c36b5, emissiveIntensity: 1.8 });
+      const hullMat = new THREE.MeshStandardMaterial({ color: 0xd7dde6, metalness: 0.75, roughness: 0.32 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x2b3444, metalness: 0.7, roughness: 0.4 });
+      const canopyMat = new THREE.MeshStandardMaterial({ color: 0x16283f, metalness: 0.25, roughness: 0.06, emissive: 0x0d2f4a, emissiveIntensity: 0.7 });
+      const flameMat = new THREE.MeshBasicMaterial({ color: 0xff8c3a, transparent: true, opacity: 0.85 });
+      const flameCoreMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.95 });
+      playerMats = { hull: hullMat, dark: darkMat, canopy: canopyMat, flame: flameMat, flameCore: flameCoreMat };
 
-      const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.52, 2.6), matGrey);
-      chassis.castShadow = true;
-      droneBody.add(chassis);
+      // Fuselage fuselé (nez fin vers -Z, large vers l'arrière)
+      const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.10, 3.4, 14), hullMat);
+      fuselage.rotation.x = Math.PI / 2; fuselage.scale.set(1.25, 1, 0.62);
+      fuselage.castShadow = true; droneBody.add(fuselage);
 
-      const topPlate = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.28, 1.7), matBlack);
-      topPlate.position.set(0, 0.38, 0.1);
-      droneBody.add(topPlate);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.3, 12), hullMat);
+      nose.rotation.x = -Math.PI / 2; nose.position.set(0, 0, -2.25); droneBody.add(nose);
 
-      // Bande arriere orange
-      const rearLed = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.16, 0.24), matOrange);
-      rearLed.position.set(0, 0.22, 1.32);
-      droneBody.add(rearLed);
+      // Verrière bleue brillante
+      const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 12), canopyMat);
+      canopy.scale.set(0.85, 0.55, 2.1); canopy.position.set(0, 0.30, -0.55); droneBody.add(canopy);
 
-      // Capteur avant violet
-      const frontLed = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.2, 0.22), matViolet);
-      frontLed.position.set(0, 0, -1.32);
-      droneBody.add(frontLed);
-
-      const armDefs = [
-        { x: -1.7, z: -1.2, rot: Math.PI / 4 },
-        { x: 1.7, z: -1.2, rot: -Math.PI / 4 },
-        { x: -1.7, z: 1.2, rot: -Math.PI / 4 },
-        { x: 1.7, z: 1.2, rot: Math.PI / 4 }
-      ];
-
-      armDefs.forEach((a, idx) => {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.2, 0.34), matGrey);
-        arm.position.set(a.x * 0.56, 0.04, a.z * 0.56);
-        arm.rotation.y = a.rot;
-        droneBody.add(arm);
-
-        const motor = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.42), matBlack);
-        motor.position.set(a.x, 0.1, a.z);
-        droneBody.add(motor);
-
-        const rotor = new THREE.Group();
-        rotor.position.set(a.x, 0.38, a.z);
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.06, 0.24), matBlack);
-        rotor.add(blade);
-        droneBody.add(rotor);
-        rotors.push({ group: rotor, dir: idx % 2 === 0 ? 1 : -1 });
+      // Ailes balayées fines
+      [-1, 1].forEach(function (side) {
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.09, 1.05), hullMat);
+        wing.position.set(side * 1.55, -0.05, 0.55); wing.rotation.y = side * -0.42; wing.castShadow = true; droneBody.add(wing);
+        const wingTip = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.09, 0.6), darkMat);
+        wingTip.position.set(side * 2.75, -0.02, 1.12); wingTip.rotation.y = side * -0.42; droneBody.add(wingTip);
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.55, 0.7), darkMat);
+        fin.position.set(side * 2.35, 0.22, 0.95); fin.rotation.y = side * -0.3; droneBody.add(fin);
+        // Canon sous l'aile
+        const gun = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.9, 8), darkMat);
+        gun.rotation.x = Math.PI / 2; gun.position.set(side * 1.15, -0.22, -0.35); droneBody.add(gun);
       });
 
+      // Dérive centrale arrière + balise rouge clignotante
+      const tailFin = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.85, 0.95), hullMat);
+      tailFin.position.set(0, 0.48, 1.15); tailFin.rotation.x = 0.25; droneBody.add(tailFin);
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), new THREE.MeshBasicMaterial({ color: 0xff2222 }));
+      beacon.position.set(0, 0.95, 1.3); beacon.name = 'beacon'; droneBody.add(beacon);
+
+      // Double moteur arrière : anneaux sombres, lueur orange, flammes
+      [-0.48, 0.48].forEach(function (x) {
+        const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.36, 0.85, 14), darkMat);
+        engine.rotation.x = Math.PI / 2; engine.position.set(x, 0, 1.55); droneBody.add(engine);
+        const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(0.24, 16), new THREE.MeshBasicMaterial({ color: 0xffa04d }));
+        glowDisc.position.set(x, 0, 1.99); droneBody.add(glowDisc);
+        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.26, 1.9, 12), flameMat);
+        flame.rotation.x = Math.PI / 2; flame.position.set(x, 0, 2.85); flame.name = 'flame'; droneBody.add(flame);
+        const flameCore = new THREE.Mesh(new THREE.ConeGeometry(0.13, 1.15, 10), flameCoreMat);
+        flameCore.rotation.x = Math.PI / 2; flameCore.position.set(x, 0, 2.5); flameCore.name = 'flame'; droneBody.add(flameCore);
+      });
+
+      // Bandes de carrosserie sombres sur le dos
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, 2.0), darkMat);
+      spine.position.set(0, 0.30, 0.85); droneBody.add(spine);
+
       shieldMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(4.4, 1.5, 4.0),
-        new THREE.MeshBasicMaterial({ color: 0x9c36b5, wireframe: true })
+        new THREE.SphereGeometry(3.1, 18, 14),
+        new THREE.MeshBasicMaterial({ color: 0x9c36b5, wireframe: true, transparent: true, opacity: 0.5 })
       );
       shieldMesh.visible = false;
       droneGroup.add(shieldMesh);
@@ -984,6 +1313,21 @@
       document.getElementById('btn-quit').addEventListener('click', quitToMenu);
       document.getElementById('btn-replay').addEventListener('click', restartGame);
       document.getElementById('btn-menu').addEventListener('click', quitToMenu);
+      document.getElementById('btn-env-start').addEventListener('click', toggleEnvironment);
+      document.getElementById('btn-env-pause').addEventListener('click', toggleEnvironment);
+      document.getElementById('btn-garage-start').addEventListener('click', function(){ openGarage('start'); });
+      document.getElementById('btn-garage-pause').addEventListener('click', function(){ openGarage('pause'); });
+      document.getElementById('btn-close-garage').addEventListener('click', closeGarage);
+      const changePseudoBtn = document.getElementById('btn-change-pseudo');
+      if (changePseudoBtn) changePseudoBtn.addEventListener('click', showPseudoField);
+      const tutoLink = document.getElementById('tuto-link');
+      const tutoBox = document.getElementById('tuto-box');
+      if (tutoLink && tutoBox) {
+        tutoLink.addEventListener('click', function(){
+          const open = tutoBox.classList.toggle('hidden') === false;
+          tutoLink.textContent = open ? 'Masquer le tutoriel ▴' : 'Voir le tutoriel ▾';
+        });
+      }
     }
 
     function onKeyDown(e) {
@@ -1018,15 +1362,16 @@
       const isRapid = STATE.boostType && STATE.boostType.id === 'RAPID';
       const isDouble = STATE.boostType && STATE.boostType.id === 'DOUBLE';
 
-      STATE.fireCooldown = isRapid ? 0.085 : 0.16;
+      STATE.fireCooldown = (isRapid ? 0.085 : 0.16) * (1 - STATE.garage.cadence * 0.07);
       AUDIO.shoot();
 
       const offsets = isDouble ? [-0.9, 0.9] : [0];
       offsets.forEach((ox) => {
         const bolt = new THREE.Mesh(
-          new THREE.BoxGeometry(0.28, 0.28, 2.2),
-          new THREE.MeshBasicMaterial({ color: isDouble ? 0x4dabf7 : 0xffffff })
+          new THREE.SphereGeometry(0.22, 10, 10),
+          new THREE.MeshBasicMaterial({ color: currentLaserColor(isDouble) })
         );
+        bolt.scale.set(1, 1, 4.5);
         bolt.position.set(droneState.x + ox, droneState.y, -1.8);
         scene.add(bolt);
         playerBolts.push({ mesh: bolt, speed: 120, life: 1.5 });
@@ -1035,21 +1380,38 @@
 
     function spawnEnemy() {
       const g = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x181c22, roughness: 0.4, metalness: 0.6 });
-      const eyeMat = new THREE.MeshBasicMaterial({ color: 0xc92a2a });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x232b38, metalness: 0.7, roughness: 0.38 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x141a24, metalness: 0.6, roughness: 0.45 });
+      const canopyMat = new THREE.MeshStandardMaterial({ color: 0x3d0f14, metalness: 0.25, roughness: 0.08, emissive: 0x5a0d12, emissiveIntensity: 0.8 });
 
-      const core = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.5, 2.2), bodyMat);
-      core.castShadow = true;
-      g.add(core);
-      const wingL = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.35, 0.9), bodyMat);
-      wingL.position.set(-1.9, 0.15, 0);
-      g.add(wingL);
-      const wingR = wingL.clone();
-      wingR.position.x = 1.9;
-      g.add(wingR);
-      const eye = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.35, 0.18), eyeMat);
-      eye.position.set(0, 0.1, 1.15);
-      g.add(eye);
+      // Fuselage : nez vers +Z (vers le joueur), large vers l'arrière -Z
+      const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.48, 3.0, 12), bodyMat);
+      fuselage.rotation.x = Math.PI / 2; fuselage.scale.set(1.2, 1, 0.6); fuselage.castShadow = true; g.add(fuselage);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.15, 1.1, 10), bodyMat);
+      nose.rotation.x = Math.PI / 2; nose.position.set(0, 0, 2.0); g.add(nose);
+
+      const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.44, 14, 10), canopyMat);
+      canopy.scale.set(0.85, 0.5, 1.9); canopy.position.set(0, 0.26, 0.45); g.add(canopy);
+
+      // Barre lumineuse rouge frontale
+      const eye = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.16, 0.10), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
+      eye.position.set(0, 0.02, 1.52); g.add(eye);
+
+      // Ailes balayées sombres
+      [-1, 1].forEach(function (side) {
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.08, 0.9), darkMat);
+        wing.position.set(side * 1.35, -0.04, -0.45); wing.rotation.y = side * 0.42; g.add(wing);
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 0.6), bodyMat);
+        fin.position.set(side * 1.95, 0.2, -0.85); fin.rotation.y = side * 0.3; g.add(fin);
+      });
+
+      // Moteur arrière central avec lueur orange
+      const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.24, 0.6, 12), darkMat);
+      engine.rotation.x = Math.PI / 2; engine.position.set(0, 0, -1.65); g.add(engine);
+      const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(0.20, 14), new THREE.MeshBasicMaterial({ color: 0xff8c3a }));
+      glowDisc.position.set(0, 0, -1.96); glowDisc.rotation.y = Math.PI; g.add(glowDisc);
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.20, 1.2, 10), new THREE.MeshBasicMaterial({ color: 0xff8c3a, transparent: true, opacity: 0.8 }));
+      flame.rotation.x = -Math.PI / 2; flame.position.set(0, 0, -2.5); g.add(flame);
 
       const x = (Math.random() * 2 - 1) * (BOUNDS.x - 2);
       const y = BOUNDS.yMin + 0.8 + Math.random() * (BOUNDS.yMax - BOUNDS.yMin - 1.6);
@@ -1057,10 +1419,87 @@
       scene.add(g);
 
       const levelSpeed = 16 + (STATE.level - 1) * 3.8;
+      const roll = Math.random();
+      let etype = 'basic';
+      if (STATE.level >= 8 && roll < 0.10) etype = 'carrier';
+      else if (STATE.level >= 6 && roll < 0.24) etype = 'sniper';
+      else if (STATE.level >= 5 && roll < 0.38) etype = 'bomber';
+      else if (STATE.level >= 4 && roll < 0.52) etype = 'weaver';
+      else if (STATE.level >= 3 && roll < 0.66) etype = 'tank';
+      else if (roll > 0.86) etype = 'fast';
+      if (etype === 'tank') { g.scale.setScalar(1.55); }
+      if (etype === 'fast') { g.scale.setScalar(0.72); }
+      if (etype === 'sniper') { g.scale.set(0.85, 0.85, 1.45); }
+      if (etype === 'bomber') { g.scale.setScalar(1.3); }
+      if (etype === 'carrier') { g.scale.set(1.7, 1.25, 1.15); }
+      // Apparences distinctives des nouveaux ennemis
+      if (etype === 'sniper') {
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.9, 8), darkMat);
+        barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.05, 2.2); g.add(barrel);
+        const scope = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: 0x4dabf7 }));
+        scope.position.set(0, 0.42, 0.7); g.add(scope);
+        eye.material = new THREE.MeshBasicMaterial({ color: 0x4dabf7 });
+      } else if (etype === 'bomber') {
+        const tankMat = new THREE.MeshStandardMaterial({ color: 0x5e3a1a, metalness: 0.5, roughness: 0.5 });
+        [-1, 1].forEach(function(side){
+          const bomb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 10), tankMat);
+          bomb.position.set(side * 1.05, -0.45, 0.1); g.add(bomb);
+          const fuse = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff922b }));
+          fuse.position.set(side * 1.05, -0.05, 0.1); g.add(fuse);
+        });
+        eye.material = new THREE.MeshBasicMaterial({ color: 0xff922b });
+      } else if (etype === 'weaver') {
+        const wMat = new THREE.MeshBasicMaterial({ color: 0xd0a6ff });
+        [-1, 1].forEach(function(side){
+          const strip = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.09, 0.14), wMat);
+          strip.position.set(side * 1.35, 0.1, -0.4); strip.rotation.y = side * 0.42; g.add(strip);
+        });
+        eye.material = new THREE.MeshBasicMaterial({ color: 0xd0a6ff });
+      } else if (etype === 'carrier') {
+        const bay = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.7, 2.2), darkMat);
+        bay.position.set(0, -0.75, -0.2); g.add(bay);
+        const bayGlow = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: 0x69db7c }));
+        bayGlow.position.set(0, -0.45, 0.95); g.add(bayGlow);
+        eye.material = new THREE.MeshBasicMaterial({ color: 0x69db7c });
+      }
+      if (STATE.envMode === 'night') {
+        // La nuit, chaque ennemi a une forme et des lumières différentes
+        const glowColor = etype === 'tank' ? 0xff922b : (etype === 'carrier' ? 0x69db7c : (etype === 'sniper' ? 0x4dabf7 : (etype === 'bomber' ? 0xff922b : (etype === 'weaver' ? 0xd0a6ff : (etype === 'fast' ? 0xffd43b : 0xff2a2a)))));
+        const glowMatN = new THREE.MeshBasicMaterial({ color: glowColor });
+        [-1, 1].forEach(function(side){
+          const tip = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), glowMatN);
+          tip.position.set(side * 2.5, 0.05, -0.95); g.add(tip);
+          const strip = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.12), glowMatN);
+          strip.position.set(side * 1.35, -0.16, -0.35); strip.rotation.y = side * 0.42; g.add(strip);
+        });
+        const variant = Math.floor(Math.random() * 3);
+        if (variant === 0) {
+          const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 6), darkMat);
+          ant.position.set(0.45, 0.75, -0.9); ant.rotation.z = -0.25; g.add(ant);
+          const antTip = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), glowMatN);
+          antTip.position.set(0.59, 1.28, -0.9); g.add(antTip);
+        } else if (variant === 1) {
+          [-1, 1].forEach(function(side){
+            const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 1.15, 10), darkMat);
+            pod.rotation.x = Math.PI / 2; pod.position.set(side * 0.72, -0.28, 0.35); g.add(pod);
+            const podGlow = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), glowMatN);
+            podGlow.position.set(side * 0.72, -0.28, 0.95); g.add(podGlow);
+          });
+        } else {
+          [-1, 1].forEach(function(side){
+            const fin2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.75, 0.5), bodyMat);
+            fin2.position.set(side * 0.55, 0.55, -1.25); fin2.rotation.z = side * 0.35; g.add(fin2);
+          });
+          const underGlow = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 1.6), glowMatN);
+          underGlow.position.set(0, -0.42, -0.3); g.add(underGlow);
+        }
+      }
       enemies.push({
         mesh: g,
-        hp: STATE.level >= 4 ? 2 : 1,
-        speed: levelSpeed + Math.random() * 6,
+        type: etype,
+        radius: etype === 'tank' ? 3.4 : (etype === 'carrier' ? 3.6 : (etype === 'bomber' ? 3.0 : (etype === 'sniper' ? 2.3 : (etype === 'fast' ? 1.7 : 2.4)))),
+        hp: etype === 'tank' ? 3 + Math.floor(STATE.level / 3) : (etype === 'carrier' ? 6 + Math.floor(STATE.level / 2) : (etype === 'bomber' ? 3 + Math.floor(STATE.level / 4) : (etype === 'sniper' ? 2 : (etype === 'weaver' ? 2 : (STATE.level >= 4 && etype === 'basic' ? 2 : 1))))),
+        speed: levelSpeed + Math.random() * 6 + (etype === 'fast' ? 14 : 0) + (etype === 'weaver' ? 8 : 0) + (etype === 'sniper' ? 3 : 0) - (etype === 'tank' ? 4 : 0) - (etype === 'carrier' ? 6 : 0) - (etype === 'bomber' ? 2 : 0),
         swayAmp: 1.2 + Math.random() * 2.2,
         swayFreq: 1.2 + Math.random() * 1.4,
         phase: Math.random() * Math.PI * 2,
@@ -1069,19 +1508,278 @@
       });
     }
 
+    const BOSS_TYPES = [
+      { id: 'sentinel', name: 'SENTINELLE', hpBase: 55, hpLevel: 8, reward: 15000, color: 0x2a3444 },
+      { id: 'fury', name: 'FURIE VELOCE', hpBase: 70, hpLevel: 10, reward: 20000, color: 0x4a2b3d },
+      { id: 'juggernaut', name: 'JUGGERNAUT', hpBase: 120, hpLevel: 14, reward: 30000, color: 0x3d3325 },
+      { id: 'phantom', name: 'FANTOME SPECTRAL', hpBase: 95, hpLevel: 12, reward: 40000, color: 0x24382e },
+      { id: 'leviathan', name: 'LEVIATHAN', hpBase: 180, hpLevel: 20, reward: 60000, color: 0x33233d }
+    ];
+
+    function bossTypeForCount(count) {
+      // Le type avance a chaque boss, puis tourne en boucle en mode renforce
+      return BOSS_TYPES[(count - 1) % BOSS_TYPES.length];
+    }
+
+    function bossShoot(b, count) {
+      const pos = b.mesh.position;
+      const fireBolt = function(ox, oy, speed, color, radius) {
+        const bolt = new THREE.Mesh(new THREE.SphereGeometry(radius || 0.5, 8, 8), new THREE.MeshBasicMaterial({ color: color || 0xff2222 }));
+        bolt.position.copy(pos).add(new THREE.Vector3(ox || 0, oy || 0, 2));
+        scene.add(bolt);
+        const dir = new THREE.Vector3(droneState.x - bolt.position.x, droneState.y - bolt.position.y, -bolt.position.z).normalize();
+        enemyBolts.push({ mesh: bolt, vel: dir.multiplyScalar(speed), life: 3.5 });
+      };
+      const spd = 38 + STATE.level * 2;
+      if (b.type === 'sentinel') {
+        [-2.5, 0, 2.5].forEach(function(off){ fireBolt(off, -1, spd, 0xff2222, 0.5); });
+      } else if (b.type === 'fury') {
+        fireBolt(0, -1, spd + 10, 0xff922b, 0.42);
+        if (Math.random() < 0.6) { fireBolt(-3.4, -0.6, spd + 6, 0xff922b, 0.42); fireBolt(3.4, -0.6, spd + 6, 0xff922b, 0.42); }
+      } else if (b.type === 'juggernaut') {
+        [-3.4, -1.2, 1.2, 3.4].forEach(function(off){ fireBolt(off, -1.4, spd, 0xffd43b, 0.62); });
+      } else if (b.type === 'phantom') {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        fireBolt(side * 3, 0, spd + 8, 0x69db7c, 0.45);
+        fireBolt(side * -3, 0, spd + 8, 0x69db7c, 0.45);
+        if (Math.random() < 0.4) fireBolt(0, -1.2, spd + 4, 0x69db7c, 0.5);
+      } else if (b.type === 'leviathan') {
+        [-3.8, -1.9, 0, 1.9, 3.8].forEach(function(off){ fireBolt(off, -1.6, spd + 4, 0xb26bff, 0.58); });
+        if (b.hp < b.maxHp * 0.4) { fireBolt(-5.2, 0.4, spd, 0xb26bff, 0.5); fireBolt(5.2, 0.4, spd, 0xb26bff, 0.5); }
+      }
+      AUDIO.bossShootSound(b.type);
+    }
+
+    function spawnBoss() {
+      if (STATE.boss) return;
+      STATE.bossCount++;
+      const def = bossTypeForCount(STATE.bossCount);
+      const cycle = Math.floor((STATE.bossCount - 1) / BOSS_TYPES.length);
+      const g = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: def.color, roughness: 0.32, metalness: 0.82 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x181c22, roughness: 0.4, metalness: 0.6 });
+      const eyeColor = def.id === 'fury' ? 0xff922b : (def.id === 'juggernaut' ? 0xffd43b : (def.id === 'phantom' ? 0x69db7c : (def.id === 'leviathan' ? 0xb26bff : 0xff2222)));
+
+      // Coque principale selon le type
+      if (def.id === 'sentinel') {
+        const core = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.0, 4.2), bodyMat); core.castShadow = true; g.add(core);
+        [-1, 1].forEach(function(side){
+          const w = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.5, 1.6), darkMat); w.position.set(side * 4.1, 0.3, 0); g.add(w);
+        });
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.6, 6), new THREE.MeshBasicMaterial({ color: 0xffd43b })); crown.position.set(0, 2.2, 0); g.add(crown);
+      } else if (def.id === 'fury') {
+        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 2.0, 6.4, 12), bodyMat);
+        core.rotation.x = Math.PI / 2; core.scale.set(1.3, 1, 0.62); core.castShadow = true; g.add(core);
+        [-1, 1].forEach(function(side){
+          const w = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.1, 1.15), darkMat);
+          w.position.set(side * 2.3, -0.05, -1.1); w.rotation.y = side * -0.55; g.add(w);
+        });
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.1, 1.3), darkMat); fin.position.set(0, 0.75, -2.4); g.add(fin);
+        [-1, 1].forEach(function(side){
+          const fl = new THREE.Mesh(new THREE.ConeGeometry(0.34, 2.2, 10), new THREE.MeshBasicMaterial({ color: 0xff922b, transparent: true, opacity: 0.85 }));
+          fl.rotation.x = -Math.PI / 2; fl.position.set(side * 0.75, 0, -3.8); g.add(fl);
+        });
+      } else if (def.id === 'juggernaut') {
+        const core = new THREE.Mesh(new THREE.BoxGeometry(7.2, 4.2, 5.2), bodyMat); core.castShadow = true; g.add(core);
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(7.8, 1.0, 5.6), darkMat); plate.position.set(0, 2.3, 0); g.add(plate);
+        [-1, 1].forEach(function(side){
+          const shieldP = new THREE.Mesh(new THREE.BoxGeometry(0.7, 4.6, 4.4), darkMat);
+          shieldP.position.set(side * 4.0, 0, 0.4); g.add(shieldP);
+          const ram = new THREE.Mesh(new THREE.ConeGeometry(0.8, 2.4, 8), new THREE.MeshBasicMaterial({ color: 0xffd43b }));
+          ram.rotation.x = Math.PI / 2; ram.position.set(side * 2.6, -0.6, 3.4); g.add(ram);
+        });
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.45, 0.15), new THREE.MeshBasicMaterial({ color: 0xffd43b })); stripe.position.set(0, -1.5, 2.65); g.add(stripe);
+      } else if (def.id === 'phantom') {
+        const core = new THREE.Mesh(new THREE.SphereGeometry(2.4, 20, 14), new THREE.MeshStandardMaterial({ color: def.color, roughness: 0.2, metalness: 0.4, transparent: true, opacity: 0.88 }));
+        core.scale.set(1.35, 0.72, 1.1); core.castShadow = true; g.add(core);
+        [-1, 1].forEach(function(side){
+          const w = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.08, 1.3), darkMat);
+          w.position.set(side * 3.4, 0.25, -0.7); w.rotation.z = side * -0.22; w.rotation.y = side * 0.35; g.add(w);
+          const tip = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshBasicMaterial({ color: 0x69db7c }));
+          tip.position.set(side * 5.4, 0.75, -1.4); g.add(tip);
+        });
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.14, 8, 36), new THREE.MeshBasicMaterial({ color: 0x69db7c }));
+        halo.rotation.x = Math.PI / 2.4; halo.name = 'phantomHalo'; g.add(halo);
+      } else if (def.id === 'leviathan') {
+        const core = new THREE.Mesh(new THREE.BoxGeometry(8.6, 4.4, 6.0), bodyMat); core.castShadow = true; g.add(core);
+        const domeTop = new THREE.Mesh(new THREE.SphereGeometry(3.4, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), darkMat);
+        domeTop.position.set(0, 2.1, -0.4); g.add(domeTop);
+        [-1, 1].forEach(function(side){
+          const w = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.55, 2.2), darkMat); w.position.set(side * 6.2, 0.2, -0.6); g.add(w);
+          const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.8, 3.2, 12), bodyMat);
+          pod.rotation.x = Math.PI / 2; pod.position.set(side * 4.4, -1.9, 0.6); g.add(pod);
+          const podGlow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 14), new THREE.MeshBasicMaterial({ color: 0xb26bff }));
+          podGlow.position.set(side * 4.4, -1.9, 2.25); g.add(podGlow);
+        });
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.22, 8, 40), new THREE.MeshBasicMaterial({ color: 0xb26bff }));
+        ring.rotation.x = Math.PI / 2; ring.position.set(0, 0, -0.5); ring.name = 'leviathanRing'; g.add(ring);
+      }
+
+      // Oeil + canons communs (sauf silhouettes deja completees)
+      const eye = new THREE.Mesh(new THREE.BoxGeometry(def.id === 'leviathan' ? 3.6 : 2.6, def.id === 'juggernaut' ? 0.8 : 0.6, 0.2), new THREE.MeshBasicMaterial({ color: eyeColor }));
+      eye.position.set(0, def.id === 'phantom' ? 0.5 : 0.3, def.id === 'leviathan' ? 3.05 : (def.id === 'juggernaut' ? 2.65 : 2.15));
+      if (def.id === 'phantom') eye.position.z = 2.35;
+      g.add(eye);
+      if (def.id === 'sentinel' || def.id === 'juggernaut' || def.id === 'leviathan') {
+        const gunXs = def.id === 'leviathan' ? [-3.4, -1.7, 0, 1.7, 3.4] : (def.id === 'juggernaut' ? [-2.6, -0.9, 0.9, 2.6] : [-1.8, 0, 1.8]);
+        gunXs.forEach(function(x){
+          const gun = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 1.6), darkMat);
+          gun.position.set(x, -1.3, def.id === 'leviathan' ? 2.2 : 1.4); g.add(gun);
+        });
+      }
+
+      g.position.set(0, 8, -120); scene.add(g);
+      const maxHp = def.hpBase + STATE.level * def.hpLevel + STATE.bossCount * 30 + cycle * 150 + cycle * cycle * 80;
+      STATE.boss = { mesh: g, hp: maxHp, maxHp, type: def.id, def, reward: def.reward + cycle * 15000, shootTimer: 1.2, phase: 0, baseX: 0, cycle };
+      document.getElementById('boss-wrap').classList.remove('hidden');
+      const lbl = document.getElementById('boss-label');
+      if (lbl) lbl.textContent = 'BOSS : ' + def.name + (cycle > 0 ? ' +' + cycle : '');
+      showNotice('BOSS : ' + def.name, 2.4); AUDIO.bossAlarm();
+    }
+
+    function damageBoss(amount) {
+      if (!STATE.boss) return;
+      const b = STATE.boss;
+      b.hp -= amount;
+      if (b.hp <= 0) {
+        const reward = b.reward || 15000;
+        const pts = 1000 + STATE.level * 100;
+        spawnBurst(b.mesh.position, 0xff922b);
+        spawnBurst(b.mesh.position, 0xc92a2a);
+        spawnBurst(b.mesh.position.clone().add(new THREE.Vector3(2, 1, 0)), 0xffd43b);
+        scene.remove(b.mesh);
+        STATE.boss = null;
+        document.getElementById('boss-wrap').classList.add('hidden');
+        STATE.shake = 1.2;
+        if (navigator.vibrate) navigator.vibrate([80,40,120]);
+        AUDIO.explodeBig();
+        addScore(pts);
+        addEnergum(reward);
+        showNotice(b.def.name + ' VAINCU +' + pts + ' +' + reward + 'E', 3.2);
+        STATE.hp = Math.min(STATE.maxHp, STATE.hp + 20);
+      }
+    }
+
+    function registerKill() {
+      STATE.kills++;
+      STATE.combo++; STATE.comboTimer = 3.0;
+      STATE.comboMult = Math.min(5, 1 + Math.floor(STATE.combo / 4));
+    }
+
+    function makeBoostTexture(def) {
+      const cvs = document.createElement('canvas'); cvs.width = cvs.height = 256;
+      const g = cvs.getContext('2d');
+      const css = def.css;
+      // Fond verre fumé circulaire
+      const bg = g.createRadialGradient(128, 110, 20, 128, 128, 122);
+      bg.addColorStop(0, 'rgba(255,255,255,0.22)');
+      bg.addColorStop(0.55, 'rgba(10,14,22,0.82)');
+      bg.addColorStop(1, 'rgba(10,14,22,0.94)');
+      g.fillStyle = bg; g.beginPath(); g.arc(128, 128, 122, 0, Math.PI * 2); g.fill();
+      // Anneau extérieur colore
+      g.strokeStyle = css; g.lineWidth = 10;
+      g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.stroke();
+      // Anneau fin blanc
+      g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 3;
+      g.beginPath(); g.arc(128, 128, 100, 0, Math.PI * 2); g.stroke();
+      // Reflet haut
+      const shine = g.createRadialGradient(96, 78, 4, 96, 78, 70);
+      shine.addColorStop(0, 'rgba(255,255,255,0.35)'); shine.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = shine; g.beginPath(); g.ellipse(96, 82, 62, 34, -0.5, 0, Math.PI * 2); g.fill();
+      // Icone propre a l'effet (sans emoji)
+      g.fillStyle = '#ffffff'; g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round';
+      if (def.id === 'DOUBLE') {
+        // Deux fleches de tir paralleles vers le haut
+        [-34, 34].forEach(function(dx){
+          g.beginPath(); g.moveTo(128 + dx, 168); g.lineTo(128 + dx, 104); g.stroke();
+          g.beginPath(); g.moveTo(128 + dx - 16, 120); g.lineTo(128 + dx, 90); g.lineTo(128 + dx + 16, 120); g.stroke();
+        });
+      } else if (def.id === 'RAPID') {
+        // Eclair
+        g.beginPath();
+        g.moveTo(142, 66); g.lineTo(98, 140); g.lineTo(126, 140); g.lineTo(112, 192);
+        g.lineTo(162, 114); g.lineTo(132, 114); g.closePath();
+        g.fillStyle = css; g.fill();
+        g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.stroke();
+      } else if (def.id === 'SHIELD') {
+        // Bouclier
+        g.beginPath();
+        g.moveTo(128, 72); g.lineTo(176, 92); g.lineTo(176, 140);
+        g.quadraticCurveTo(176, 182, 128, 196);
+        g.quadraticCurveTo(80, 182, 80, 140); g.lineTo(80, 92); g.closePath();
+        g.fillStyle = css; g.fill();
+        g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.stroke();
+        g.beginPath(); g.moveTo(106, 132); g.lineTo(122, 150); g.lineTo(152, 112); g.stroke();
+      } else if (def.id === 'REPAIR') {
+        // Croix medicale
+        g.fillStyle = '#ffffff';
+        g.fillRect(112, 82, 32, 92);
+        g.fillRect(82, 112, 92, 32);
+      }
+      // Texte sous l'icone
+      g.fillStyle = css;
+      g.font = '900 25px Inter, Arial, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(def.icon, 128, 208);
+      const tex = new THREE.CanvasTexture(cvs);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function makeGlowTexture() {
+      const cvs = document.createElement('canvas'); cvs.width = cvs.height = 128;
+      const g = cvs.getContext('2d');
+      const grad = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+      grad.addColorStop(0, 'rgba(255,255,255,0.85)');
+      grad.addColorStop(0.35, 'rgba(255,255,255,0.32)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(cvs);
+    }
+    let boostGlowTex = null;
+
     function spawnBoost() {
       const def = BOOST_TYPES[Math.floor(Math.random() * BOOST_TYPES.length)];
       const group = new THREE.Group();
-      const box = new THREE.Mesh(
-        new THREE.BoxGeometry(1.5, 1.5, 1.5),
-        new THREE.MeshStandardMaterial({ color: def.color, emissive: def.color, emissiveIntensity: 0.7 })
+      if (!boostGlowTex) boostGlowTex = makeGlowTexture();
+
+      // Capsule : noyau metallique colore
+      const coreMat = new THREE.MeshStandardMaterial({ color: def.color, emissive: def.color, emissiveIntensity: 0.85, metalness: 0.55, roughness: 0.25 });
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.82, 22, 16), coreMat);
+      core.scale.set(1, 1, 0.72);
+      group.add(core);
+
+      // Pastille frontale avec l'icone de l'effet (toujours face au joueur)
+      const face = new THREE.Mesh(
+        new THREE.CircleGeometry(0.74, 28),
+        new THREE.MeshBasicMaterial({ map: makeBoostTexture(def), transparent: true })
       );
-      const frame = new THREE.Mesh(
-        new THREE.BoxGeometry(1.9, 1.9, 1.9),
-        new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true })
-      );
-      group.add(box);
-      group.add(frame);
+      face.position.set(0, 0, 0.62);
+      face.name = 'boostFace';
+      group.add(face);
+
+      // Anneaux orbitaux fins autour de la capsule
+      const ringMat = new THREE.MeshBasicMaterial({ color: def.light || def.color, transparent: true, opacity: 0.9 });
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.045, 8, 40), ringMat);
+      ring1.name = 'ring1'; group.add(ring1);
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.032, 8, 40), ringMat.clone());
+      ring2.material.opacity = 0.55;
+      ring2.name = 'ring2'; group.add(ring2);
+
+      // Halo lumineux doux derriere la capsule
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: boostGlowTex, color: def.light || def.color, transparent: true, opacity: 0.55, depthWrite: false }));
+      halo.scale.set(3.6, 3.6, 1);
+      halo.name = 'boostHalo';
+      group.add(halo);
+
+      // Petites etincelles orbitales
+      for (let k = 0; k < 4; k++) {
+        const spark = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        const ang = (k / 4) * Math.PI * 2;
+        spark.position.set(Math.cos(ang) * 1.22, Math.sin(ang) * 1.22, 0);
+        spark.name = 'spark' + k;
+        group.add(spark);
+      }
 
       const x = (Math.random() * 2 - 1) * (BOUNDS.x - 3);
       const y = BOUNDS.yMin + 1.2 + Math.random() * (BOUNDS.yMax - BOUNDS.yMin - 2.4);
@@ -1106,15 +1804,15 @@
       }
       shieldMesh.visible = def.id === 'SHIELD';
       const el = document.getElementById('hud-boost');
-      el.style.backgroundColor = def.css;
+      el.style.backgroundColor = '#343a40';
       el.classList.remove('hidden');
-      showNotice(`BOOST ${def.label} 45S`, 2.0);
+      showNotice(`BOOST ${def.label} 10S`, 2.0);
     }
 
     function spawnBurst(pos, color) {
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 18; i++) {
         const m = new THREE.Mesh(
-          new THREE.BoxGeometry(0.45, 0.45, 0.45),
+          new THREE.SphereGeometry(0.16 + Math.random()*0.24, 8, 8),
           new THREE.MeshBasicMaterial({ color })
         );
         m.position.copy(pos);
@@ -1124,19 +1822,25 @@
           vx: (Math.random() - 0.5) * 18,
           vy: (Math.random() - 0.5) * 18,
           vz: (Math.random() - 0.5) * 18,
-          life: 0.45
+          life: 0.4 + Math.random()*0.4
         });
       }
     }
 
     function addScore(points) {
-      STATE.score += points;
+      STATE.score += Math.round(points * STATE.comboMult);
+      if (STATE.prevBest > 0 && STATE.score > STATE.prevBest && !STATE.recordNotified) {
+        STATE.recordNotified = true;
+        showNotice(' NOUVEAU SCORE !', 1.8);
+      }
       const newLevel = Math.floor(STATE.score / 500) + 1;
       if (newLevel > STATE.level) {
         STATE.level = newLevel;
         STATE.forwardSpeed = Math.min(72, 38 + (STATE.level - 1) * 3);
         AUDIO.levelUp();
-        showNotice(`NIVEAU ${STATE.level}`, 2.0);
+        addEnergum(300);
+        showNotice(`NIVEAU ${STATE.level} +300E`, 2.0);
+        if (STATE.level % 5 === 0) setTimeout(()=>{ if (STATE.started && !STATE.gameOver) spawnBoss(); }, 1200);
       }
     }
 
@@ -1145,7 +1849,11 @@
         showNotice('BOUCLIER ACTIF', 0.9);
         return;
       }
+      if (STATE.garage.armor) amount = Math.round(amount * 0.75);
       STATE.hp = Math.max(0, STATE.hp - amount);
+      STATE.shake = Math.max(STATE.shake, 0.55);
+      if (navigator.vibrate) navigator.vibrate(60);
+      const fl = document.getElementById('damage-flash'); fl.style.opacity = '1'; setTimeout(()=>fl.style.opacity='0', 140);
       AUDIO.hit();
       showNotice(reason, 1.2);
       if (STATE.hp <= 0) {
@@ -1156,10 +1864,250 @@
     // =========================================================================
     // NAVIGATION & CLASSEMENT
     // =========================================================================
+    function loadSavedPseudo() {
+      let saved = null;
+      try { saved = localStorage.getItem(PSEUDO_KEY); } catch (e) {}
+      const block = document.getElementById('pseudo-block');
+      const line = document.getElementById('pseudo-saved-line');
+      const nameEl = document.getElementById('saved-pseudo-name');
+      const input = document.getElementById('pseudo-input');
+      if (saved && String(saved).trim()) {
+        // Pseudo deja enregistre : le champ n'apparait plus
+        STATE.pseudo = String(saved).trim().toUpperCase();
+        if (input) input.value = STATE.pseudo;
+        if (block) block.classList.add('hidden');
+        if (line) line.classList.remove('hidden');
+        if (nameEl) nameEl.textContent = STATE.pseudo;
+      } else {
+        if (block) block.classList.remove('hidden');
+        if (line) line.classList.add('hidden');
+      }
+    }
+
+    function showPseudoField() {
+      const block = document.getElementById('pseudo-block');
+      const line = document.getElementById('pseudo-saved-line');
+      if (block) block.classList.remove('hidden');
+      if (line) line.classList.add('hidden');
+      const input = document.getElementById('pseudo-input');
+      if (input) { input.value = ''; input.focus(); }
+    }
+
+    function getMyBest(pseudo) {
+      try {
+        const list = JSON.parse(localStorage.getItem(LB_KEY) || '[]');
+        const found = list.find(r => String(r.pseudo||'').toUpperCase() === String(pseudo||'').toUpperCase());
+        return found ? (Number(found.score) || 0) : 0;
+      } catch (e) { return 0; }
+    }
+
+    function computeMyRank() {
+      if (!STATE.pseudo || STATE.score <= 0) return null;
+      try {
+        let list = JSON.parse(localStorage.getItem(LB_KEY) || '[]');
+        list = list.filter(r => String(r.pseudo||'').toUpperCase() !== STATE.pseudo.toUpperCase());
+        list.push({ pseudo: STATE.pseudo, score: STATE.score });
+        list.sort((a,b) => b.score - a.score);
+        const idx = list.findIndex(r => String(r.pseudo||'').toUpperCase() === STATE.pseudo.toUpperCase());
+        return idx >= 0 ? idx + 1 : null;
+      } catch (e) { return null; }
+    }
+
+    const GARAGE_DEFS = [
+      { id: 'vie', cat: 'AMÉLIORATIONS', name: 'Vie du drone', desc: '+20 PV max par niveau', max: 10, base: 1000, growth: 1.65 },
+      { id: 'power', cat: 'AMÉLIORATIONS', name: 'Puissance laser', desc: '+1 dégât par tir, par niveau', max: 5, base: 1500, growth: 1.8 },
+      { id: 'cadence', cat: 'AMÉLIORATIONS', name: 'Cadence de tir', desc: 'Tirs plus rapides (+7% par niveau)', max: 5, base: 1200, growth: 1.7 },
+      { id: 'magnet', cat: 'GADGETS', name: 'Aimant a boosts', desc: 'Attire les cubes de boost proches', max: 1, base: 2500, growth: 1 },
+      { id: 'regen', cat: 'GADGETS', name: 'Regeneration', desc: 'Regenere ta vie en continu, sans limite de temps', max: 1, base: 4000, growth: 1 },
+      { id: 'shield', cat: 'GADGETS', name: 'Bouclier de depart', desc: 'Commence la partie avec un bouclier de 10s', max: 1, base: 3000, growth: 1 },
+      { id: 'turbo', cat: 'GADGETS', name: 'Turbo moteurs', desc: 'Vitesse de déplacement augmentée', max: 1, base: 2000, growth: 1 },
+      { id: 'nitro', cat: 'GADGETS', name: 'Nitro tactique', desc: 'Boost de vitesse temporaire quand tu ramasses un boost', max: 1, base: 3500, growth: 1 },
+      { id: 'armor', cat: 'GADGETS', name: 'Blindage leger', desc: 'Subit 25% de degats en moins', max: 1, base: 4500, growth: 1 },
+      { id: 'paint', cat: 'PERSONNALISATION', name: 'Peinture du vaisseau', desc: 'Change la couleur de la carlingue', max: 5, base: 800, growth: 1.5, kind: 'paint' },
+      { id: 'laser', cat: 'PERSONNALISATION', name: 'Couleur du laser', desc: 'Change la couleur de tes tirs', max: 5, base: 800, growth: 1.5, kind: 'laser' },
+      { id: 'reactors', cat: 'PERSONNALISATION', name: 'Flammes des reacteurs', desc: 'Change la couleur des flammes arriere', max: 4, base: 1200, growth: 1.6, kind: 'flame' },
+      { id: 'carbon', cat: 'PERSONNALISATION', name: 'Ailes carbone', desc: 'Ailes et derive noires carbone, plus agressif', max: 1, base: 2500, growth: 1, kind: 'carbon' },
+      { id: 'sight', cat: 'PERSONNALISATION', name: 'Viseur tactique', desc: 'Anneau viseur rouge devant le nez du vaisseau', max: 1, base: 2000, growth: 1, kind: 'sight' }
+    ];
+
+    const PAINT_COLORS = [
+      { name: 'Blanc d origine', hull: 0xd7dde6 },
+      { name: 'Bleu nuit', hull: 0x33507e },
+      { name: 'Rouge feu', hull: 0x9e2b25 },
+      { name: 'Vert foret', hull: 0x2e5e3a },
+      { name: 'Or imperial', hull: 0xc9a24b },
+      { name: 'Noir furtif', hull: 0x232830 }
+    ];
+    const LASER_COLORS = [
+      { name: 'Blanc', laser: 0xffffff, bolt: 0xffffff },
+      { name: 'Cyan', laser: 0x22d3ee, bolt: 0x67e8f9 },
+      { name: 'Vert laser', laser: 0x3ddc5a, bolt: 0x86efac },
+      { name: 'Orange', laser: 0xff8c3a, bolt: 0xffb36b },
+      { name: 'Violet', laser: 0xb26bff, bolt: 0xd0a6ff },
+      { name: 'Jaune solaire', laser: 0xffd43b, bolt: 0xffe066 }
+    ];
+    const FLAME_COLORS = [
+      { name: 'Orange', flame: 0xff8c3a, core: 0xffd9a0, glow: 0xffa04d },
+      { name: 'Bleu ionique', flame: 0x3aa0ff, core: 0xbfe3ff, glow: 0x6db9ff },
+      { name: 'Vert plasma', flame: 0x3ddc5a, core: 0xc2f7cf, glow: 0x5fe07f },
+      { name: 'Violet nebula', flame: 0x9b4dff, core: 0xe2c2ff, glow: 0xb26bff },
+      { name: 'Rouge magma', flame: 0xff3b30, core: 0xffb0a6, glow: 0xff6b5e }
+    ];
+
+    function garageCost(def) {
+      const lvl = STATE.garage[def.id] || 0;
+      if (lvl >= def.max) return null;
+      return Math.round(def.base * Math.pow(def.growth, lvl) / 50) * 50;
+    }
+
+    function applyCustomization() {
+      if (!playerMats.hull) return;
+      const paint = PAINT_COLORS[STATE.garage.paint || 0];
+      if (paint) playerMats.hull.color.setHex(paint.hull);
+      const flame = FLAME_COLORS[STATE.garage.reactors || 0];
+      if (flame && playerMats.flame) { playerMats.flame.color.setHex(flame.flame); playerMats.flameCore.color.setHex(flame.core); }
+      if (playerMats.dark && STATE.garage.carbon) { playerMats.dark.color.setHex(0x14171c); playerMats.dark.roughness = 0.22; }
+      // Viseur tactique : anneau rouge devant le nez (cree une seule fois)
+      if (STATE.garage.sight && droneBody && !droneBody.getObjectByName('sightRing')) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 8, 24), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
+        ring.position.set(0, 0.02, -2.75); ring.name = 'sightRing'; droneBody.add(ring);
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
+        dot.position.set(0, 0.02, -2.75); dot.name = 'sightDot'; droneBody.add(dot);
+      }
+      if (droneBody) {
+        const r = droneBody.getObjectByName('sightRing'), d = droneBody.getObjectByName('sightDot');
+        if (r) r.visible = !!STATE.garage.sight; if (d) d.visible = !!STATE.garage.sight;
+      }
+      // Lueur des moteurs selon la couleur de flammes choisie
+      if (droneBody && flame) {
+        droneBody.traverse(function(o){
+          if (o.isMesh && o.geometry && o.geometry.type === 'CircleGeometry') o.material.color.setHex(flame.glow);
+        });
+      }
+    }
+
+    function currentLaserColor(isDouble) {
+      const def = LASER_COLORS[STATE.garage.laser || 0] || LASER_COLORS[0];
+      return isDouble ? def.bolt : def.laser;
+    }
+
+    function loadGarage() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(GARAGE_KEY) || '{}');
+        GARAGE_DEFS.forEach(function(d){ STATE.garage[d.id] = Math.min(d.max, Math.max(0, Number(raw[d.id]) || 0)); });
+        STATE.garage.paint = Math.min(5, Math.max(0, Number(raw.paint) || 0));
+        STATE.garage.laser = Math.min(5, Math.max(0, Number(raw.laser) || 0));
+        STATE.garage.reactors = Math.min(4, Math.max(0, Number(raw.reactors) || 0));
+      } catch (e) {}
+      STATE.maxHp = 100 + STATE.garage.vie * 20;
+    }
+
+    function saveGarage() { try { localStorage.setItem(GARAGE_KEY, JSON.stringify(STATE.garage)); } catch (e) {} }
+
+    function loadEnergum() {
+      try { STATE.ener = Math.max(0, Number(localStorage.getItem(ENER_KEY) || 0) || 0); } catch (e) { STATE.ener = 0; }
+      refreshEnergumUI();
+    }
+
+    function saveEnergum() { try { localStorage.setItem(ENER_KEY, String(Math.floor(STATE.ener))); } catch (e) {} }
+
+    function refreshEnergumUI() {
+      const v = Math.floor(STATE.ener).toLocaleString('fr-FR');
+      ['menu-ener','garage-ener'].forEach(function(id){ const el = document.getElementById(id); if (el) el.textContent = v; });
+      const h = document.getElementById('hud-ener'); if (h) h.textContent = v + 'E';
+    }
+
+    function addEnergum(amount) {
+      STATE.ener += amount;
+      saveEnergum();
+      refreshEnergumUI();
+    }
+
+    function renderGarage() {
+      refreshEnergumUI();
+      const list = document.getElementById('garage-list');
+      if (!list) return;
+      let html = ''; let lastCat = '';
+      GARAGE_DEFS.forEach(function(def){
+        if (def.cat !== lastCat) { html += '<div class="garage-cat">' + def.cat + '</div>'; lastCat = def.cat; }
+        const lvl = STATE.garage[def.id] || 0;
+        const cost = garageCost(def);
+        const owned = cost === null;
+        let extra = '';
+        if (def.kind === 'paint' || def.kind === 'laser' || def.kind === 'flame') {
+          const ownedCount = lvl + 1;
+          const colors = def.kind === 'paint' ? PAINT_COLORS : (def.kind === 'laser' ? LASER_COLORS : FLAME_COLORS);
+          let sw = '<div class="swatch-row">';
+          colors.forEach(function(c, i){
+            const col = def.kind === 'paint' ? c.hull : (def.kind === 'laser' ? c.laser : c.flame);
+            const hex = '#' + col.toString(16).padStart(6, '0');
+            const unlocked = i < ownedCount;
+            sw += '<button type="button" class="swatch' + (i === lvl ? ' selected' : '') + '" data-kind="' + def.kind + '" data-idx="' + i + '" title="' + c.name + '" style="background:' + hex + ';opacity:' + (unlocked ? 1 : 0.25) + ';pointer-events:' + (unlocked ? 'auto' : 'none') + '"></button>';
+          });
+          sw += '</div>';
+          extra = sw;
+        }
+        const currentName = def.kind === 'paint' ? PAINT_COLORS[lvl].name : (def.kind === 'laser' ? LASER_COLORS[lvl].name : (def.kind === 'flame' ? FLAME_COLORS[lvl].name : ''));
+        html += '<div class="garage-row"><div><div class="garage-name">' + def.name + '</div>'
+          + '<div class="garage-desc">' + def.desc + '</div>'
+          + '<div class="garage-lvl">' + (def.kind ? ('Actuel : ' + currentName + ' · ' + (lvl + 1) + ' / ' + def.max + ' débloquées') : ('Niveau ' + lvl + ' / ' + def.max + (owned ? ' · INSTALLÉ' : ''))) + '</div>' + extra + '</div>'
+          + '<button type="button" class="btn garage-buy" data-id="' + def.id + '"' + (owned || STATE.ener < cost ? ' disabled' : '') + '>'
+          + (owned ? 'MAX' : ('' + cost.toLocaleString('fr-FR') + 'E')) + '</button></div>';
+      });
+      list.innerHTML = html;
+      list.querySelectorAll('.garage-buy').forEach(function(btn){
+        btn.addEventListener('click', function(){ buyUpgrade(btn.getAttribute('data-id')); });
+      });
+      list.querySelectorAll('.swatch').forEach(function(sw){
+        sw.addEventListener('click', function(){
+          const kind = sw.getAttribute('data-kind');
+          const idx = Number(sw.getAttribute('data-idx'));
+          if (kind === 'paint') STATE.garage.paint = idx;
+          else if (kind === 'laser') STATE.garage.laser = idx;
+          else if (kind === 'flame') STATE.garage.reactors = idx;
+          saveGarage(); applyCustomization(); renderGarage();
+        });
+      });
+    }
+
+    function buyUpgrade(id) {
+      const def = GARAGE_DEFS.find(function(d){ return d.id === id; });
+      if (!def) return;
+      const cost = garageCost(def);
+      if (cost === null || STATE.ener < cost) return;
+      STATE.ener -= cost;
+      STATE.garage[id]++;
+      if (id === 'vie') {
+        STATE.maxHp = 100 + STATE.garage.vie * 20;
+        STATE.hp = Math.min(STATE.maxHp, STATE.hp + 20);
+      }
+      saveEnergum(); saveGarage(); refreshEnergumUI(); applyCustomization(); renderGarage();
+      AUDIO.init(); AUDIO.levelUp();
+    }
+
+    function openGarage(from) {
+      STATE.garageReturn = from;
+      document.getElementById('start-overlay').classList.add('hidden');
+      document.getElementById('pause-overlay').classList.add('hidden');
+      renderGarage();
+      document.getElementById('garage-overlay').classList.remove('hidden');
+    }
+
+    function closeGarage() {
+      document.getElementById('garage-overlay').classList.add('hidden');
+      if (STATE.garageReturn === 'pause') document.getElementById('pause-overlay').classList.remove('hidden');
+      else document.getElementById('start-overlay').classList.remove('hidden');
+      refreshEnergumUI();
+    }
+
     function startGame() {
       const input = document.getElementById('pseudo-input');
       const err = document.getElementById('pseudo-error');
-      const raw = input.value.trim();
+      // Si le pseudo est deja sauvegarde (champ cache), on le reutilise directement
+      let savedPseudo = null;
+      try { savedPseudo = localStorage.getItem(PSEUDO_KEY); } catch (e) {}
+      const blockHidden = document.getElementById('pseudo-block') && document.getElementById('pseudo-block').classList.contains('hidden');
+      const raw = (blockHidden && savedPseudo) ? String(savedPseudo).trim() : input.value.trim();
 
       if (!raw) {
         input.classList.add('error');
@@ -1174,6 +2122,9 @@
       AUDIO.init();
       AUDIO.startMusic();
       STATE.pseudo = raw.toUpperCase();
+      try { localStorage.setItem(PSEUDO_KEY, STATE.pseudo); } catch (e) {}
+      STATE.prevBest = getMyBest(STATE.pseudo);
+      STATE.recordNotified = false;
       document.getElementById('hud-pseudo').textContent = STATE.pseudo;
       document.getElementById('start-overlay').classList.add('hidden');
       document.getElementById('leaderboard-overlay').classList.add('hidden');
@@ -1189,7 +2140,8 @@
       STATE.scoreSaved = false;
       STATE.score = 0;
       STATE.level = 1;
-      STATE.hp = 100;
+      STATE.maxHp = 100 + STATE.garage.vie * 20;
+      STATE.hp = STATE.maxHp;
       STATE.forwardSpeed = 38;
       STATE.spawnTimer = 0.8;
       STATE.boostSpawnTimer = 8.0;
@@ -1197,6 +2149,10 @@
       STATE.boostTimer = 0;
       STATE.fireCooldown = 0;
       STATE.firingHeld = false;
+      STATE.combo = 0; STATE.comboTimer = 0; STATE.comboMult = 1; STATE.kills = 0; STATE.shake = 0; STATE.recordNotified = false;
+      STATE.bossCount = 0;
+      if (STATE.boss) { scene.remove(STATE.boss.mesh); STATE.boss = null; }
+      document.getElementById('boss-wrap').classList.add('hidden');
       droneState.x = 0;
       droneState.y = 6.5;
       droneState.vx = 0;
@@ -1204,6 +2160,11 @@
 
       shieldMesh.visible = false;
       document.getElementById('hud-boost').classList.add('hidden');
+      if (STATE.garage.shield) {
+        const sd = BOOST_TYPES.find(function(b){ return b.id === 'SHIELD'; });
+        STATE.boostType = sd; STATE.boostTimer = 10; shieldMesh.visible = true;
+        const be = document.getElementById('hud-boost'); be.style.backgroundColor = '#343a40'; be.classList.remove('hidden');
+      }
       document.getElementById('pause-overlay').classList.add('hidden');
       document.getElementById('btn-pause').textContent = 'PAUSE';
 
@@ -1254,9 +2215,19 @@
       STATE.scoreSaved = true;
       try {
         const list = JSON.parse(localStorage.getItem(LB_KEY) || '[]');
-        list.push({ pseudo: STATE.pseudo, score: STATE.score, level: STATE.level });
+        const idx = list.findIndex(r => String(r.pseudo||'').toUpperCase() === STATE.pseudo.toUpperCase());
+        if (idx >= 0) {
+          // Joueur deja connu : on garde uniquement son meilleur score actuel
+          if (STATE.score > (Number(list[idx].score) || 0)) {
+            list[idx].score = STATE.score;
+            list[idx].level = STATE.level;
+          }
+        } else {
+          list.push({ pseudo: STATE.pseudo, score: STATE.score, level: STATE.level });
+        }
         list.sort((a, b) => b.score - a.score);
         localStorage.setItem(LB_KEY, JSON.stringify(list.slice(0, 15)));
+        STATE.prevBest = Math.max(STATE.prevBest, STATE.score);
       } catch (e) {}
     }
 
@@ -1315,7 +2286,9 @@
       STATE.gameOver = true;
       STATE.paused = false;
       STATE.firingHeld = false;
-      AUDIO.explode();
+      AUDIO.explode(); STATE.shake = 1.6;
+      for (let k=0;k<3;k++) spawnBurst(droneGroup.position.clone(), k===0?0xff922b:(k===1?0xffd43b:0xc92a2a));
+      if (navigator.vibrate) navigator.vibrate([100,50,200]);
       saveScore();
       document.getElementById('go-score').textContent = STATE.score;
       document.getElementById('go-level').textContent = STATE.level;
@@ -1331,6 +2304,16 @@
       bar.style.width = `${(STATE.hp / STATE.maxHp) * 100}%`;
       bar.style.backgroundColor = STATE.hp > 45 ? '#2b8a3e' : STATE.hp > 20 ? '#e8590c' : '#c92a2a';
 
+      const rankEl = document.getElementById('hud-rank');
+      const bestEl = document.getElementById('hud-best');
+      if (rankEl) { const r = computeMyRank(); rankEl.textContent = r ? ('#'+r) : '—'; }
+      if (bestEl) bestEl.textContent = STATE.prevBest > 0 ? ('MEILLEUR '+Math.max(STATE.prevBest, STATE.score)) : '';
+      const enerEl = document.getElementById('hud-ener'); if (enerEl) enerEl.textContent = Math.floor(STATE.ener).toLocaleString('fr-FR') + 'E';
+      const comboEl = document.getElementById('combo-display');
+      if (STATE.comboMult > 1 && STATE.comboTimer > 0) { comboEl.style.opacity='1'; comboEl.innerHTML = 'x'+STATE.comboMult+'<small>COMBO '+STATE.combo+' · '+Math.ceil(STATE.comboTimer)+'s</small>'; }
+      else if (STATE.combo >= 2) { comboEl.style.opacity='1'; comboEl.innerHTML = STATE.combo+'<small>ENCHAÎNEMENT</small>'; }
+      else comboEl.style.opacity = '0';
+      if (STATE.boss) document.getElementById('boss-fill').style.width = Math.max(0, STATE.boss.hp/STATE.boss.maxHp*100)+'%';
       if (STATE.boostType && STATE.boostTimer > 0) {
         const boostEl = document.getElementById('hud-boost');
         boostEl.textContent = `${STATE.boostType.label} ${Math.ceil(STATE.boostTimer)}s`;
@@ -1357,7 +2340,19 @@
         r.group.rotation.y += r.dir * (STATE.started && !STATE.paused ? 28 : 10) * dt;
       });
 
+      // Beacon clignotant + bouclier tournant
+      droneBody.traverse(o=>{
+        if(o.name==='beacon') o.material.color.setHex(Math.sin(STATE.time*6)>0?0xff2222:0x550000);
+        if(o.name==='flame') { const f = 1 + Math.sin(STATE.time*42 + o.position.x*17)*0.20; o.scale.set(1/Math.sqrt(f), f, 1/Math.sqrt(f)); }
+      });
+      if (shieldMesh.visible) { shieldMesh.rotation.y += dt*1.5; shieldMesh.rotation.x += dt*0.7; }
       if (STATE.started && !STATE.paused && !STATE.gameOver) {
+        clouds.forEach(c=>{ c.position.z += dt*10; if (c.position.z > 25) { c.position.z = -170; c.position.x = (Math.random()*2-1)*70; } });
+        if (STATE.comboTimer > 0) { STATE.comboTimer -= dt; if (STATE.comboTimer <= 0) { STATE.combo = 0; STATE.comboMult = 1; } }
+        if (STATE.garage.regen && STATE.hp > 0 && STATE.hp < STATE.maxHp) STATE.hp = Math.min(STATE.maxHp, STATE.hp + dt * 1.5);
+        if (nitroTimer > 0) nitroTimer -= dt;
+        if (STATE.shake > 0) STATE.shake = Math.max(0, STATE.shake - dt*2.2);
+        updateBoss(dt);
         updateWorldScroll(dt);
         updatePlayer(dt);
         updateEnemies(dt);
@@ -1391,10 +2386,57 @@
       renderer.render(scene, camera);
     }
 
+    function updateBoss(dt) {
+      const b = STATE.boss; if (!b) return;
+      b.phase += dt;
+      const ph = b.phase;
+      if (b.mesh.position.z < -42) b.mesh.position.z += dt * 18;
+
+      if (b.type === 'sentinel') {
+        b.mesh.position.x = Math.sin(ph * 0.7) * 9;
+        b.mesh.position.y = 8 + Math.sin(ph * 1.3) * 1.6;
+        b.mesh.rotation.z = Math.sin(ph * 0.7) * 0.12;
+      } else if (b.type === 'fury') {
+        b.mesh.position.x = Math.sin(ph * 1.9) * 11;
+        b.mesh.position.y = 8 + Math.sin(ph * 3.1) * 2.4;
+        b.mesh.rotation.z = Math.cos(ph * 1.9) * 0.45;
+        b.mesh.rotation.y = Math.cos(ph * 1.9) * 0.3;
+      } else if (b.type === 'juggernaut') {
+        b.mesh.position.x = Math.sin(ph * 0.45) * 6;
+        b.mesh.position.y = 7.6 + Math.sin(ph * 0.8) * 0.7;
+        b.mesh.rotation.z = Math.sin(ph * 0.45) * 0.05;
+        if (b.mesh.position.z < -40) b.mesh.position.z -= dt * 4;
+      } else if (b.type === 'phantom') {
+        b.mesh.position.x = Math.sin(ph * 1.1) * 10;
+        b.mesh.position.y = 8.5 + Math.sin(ph * 2.2) * 2.0;
+        b.mesh.rotation.y = Math.sin(ph * 1.1) * 0.4;
+        b.mesh.visible = (Math.sin(ph * 2.6) > -0.55);
+        const halo = b.mesh.getObjectByName('phantomHalo');
+        if (halo) halo.rotation.z += dt * 1.8;
+      } else if (b.type === 'leviathan') {
+        b.mesh.position.x = Math.sin(ph * 0.5) * 5;
+        b.mesh.position.y = 8.2 + Math.sin(ph * 0.9) * 1.1;
+        b.mesh.rotation.z = Math.sin(ph * 0.5) * 0.06;
+        const ring = b.mesh.getObjectByName('leviathanRing');
+        if (ring) ring.rotation.z += dt * 0.9;
+        if (b.mesh.position.z < -46) b.mesh.position.z -= dt * 3;
+      }
+
+      b.shootTimer -= dt;
+      if (b.shootTimer <= 0 && b.mesh.position.z > -115) {
+        const baseInterval = b.type === 'fury' ? 1.15 : (b.type === 'juggernaut' ? 1.9 : (b.type === 'phantom' ? 1.5 : (b.type === 'leviathan' ? 1.7 : 1.8)));
+        b.shootTimer = Math.max(0.75, baseInterval - STATE.level * 0.04 - b.cycle * 0.12);
+        bossShoot(b);
+      }
+      const colDist = b.type === 'juggernaut' ? 5.2 : (b.type === 'leviathan' ? 5.6 : 4.2);
+      if (b.mesh.position.distanceTo(droneGroup.position) < colDist) {
+        applyDamage(b.type === 'juggernaut' || b.type === 'leviathan' ? 30 : 25, 'COLLISION BOSS');
+        b.mesh.position.z -= 6;
+      }
+    }
+
     function updateWorldScroll(dt) {
       const dz = STATE.forwardSpeed * dt;
-      groundGrid.position.z += dz;
-      if (groundGrid.position.z > -75) groundGrid.position.z -= 5;
 
       for (const item of scrollItems) {
         item.position.z += dz;
@@ -1415,7 +2457,7 @@
       inX = Math.max(-1, Math.min(1, inX));
       inY = Math.max(-1, Math.min(1, inY));
 
-      const moveSpeed = 24;
+      const moveSpeed = 24 + (STATE.garage.turbo ? 9 : 0) + (nitroTimer > 0 ? 14 : 0);
       droneState.vx += (inX * moveSpeed - droneState.vx) * Math.min(1, dt * 10);
       droneState.vy += (inY * moveSpeed * 0.78 - droneState.vy) * Math.min(1, dt * 10);
 
@@ -1428,6 +2470,7 @@
 
       camera.position.x += (droneState.x * 0.55 - camera.position.x) * Math.min(1, dt * 6);
       camera.position.y += (droneState.y + 3.1 - camera.position.y) * Math.min(1, dt * 6);
+      if (STATE.shake > 0) { camera.position.x += (Math.random()-0.5)*STATE.shake*1.4; camera.position.y += (Math.random()-0.5)*STATE.shake*1.4; }
       camera.lookAt(droneState.x * 0.65, droneState.y, -28);
     }
 
@@ -1442,11 +2485,31 @@
         const b = boosts[i];
         b.mesh.position.z += b.speed * dt;
         b.mesh.position.y = b.baseY + Math.sin(STATE.time * 3.2 + b.phase) * 0.55;
-        b.mesh.rotation.y += dt * 1.8;
-        b.mesh.rotation.x += dt * 1.1;
+        // La pastille reste face au joueur ; seuls les anneaux et les etincelles tournent
+        const face = b.mesh.getObjectByName('boostFace');
+        if (face) face.lookAt(camera.position);
+        const r1 = b.mesh.getObjectByName('ring1');
+        const r2 = b.mesh.getObjectByName('ring2');
+        if (r1) { r1.rotation.x += dt * 2.2; r1.rotation.y += dt * 1.4; }
+        if (r2) { r2.rotation.x -= dt * 1.6; r2.rotation.z += dt * 1.1; }
+        const halo = b.mesh.getObjectByName('boostHalo');
+        if (halo) { const puls = 3.6 + Math.sin(STATE.time * 5 + b.phase) * 0.45; halo.scale.set(puls, puls, 1); }
+        for (let k = 0; k < 4; k++) {
+          const sp = b.mesh.getObjectByName('spark' + k);
+          if (sp) {
+            const a = STATE.time * 2.4 + b.phase + (k / 4) * Math.PI * 2;
+            sp.position.set(Math.cos(a) * 1.22, Math.sin(a) * 1.22, 0);
+          }
+        }
+        if (STATE.garage.magnet) {
+          const dv = droneGroup.position.clone().sub(b.mesh.position);
+          if (dv.length() < 11) { dv.normalize(); b.mesh.position.addScaledVector(dv, dt * 16); }
+        }
 
         if (b.mesh.position.distanceTo(droneGroup.position) < 2.9) {
           activateBoost(b.def);
+          addEnergum(50);
+          if (STATE.garage.nitro) { nitroTimer = 6; showNotice('NITRO TACTIQUE', 1.2); }
           spawnBurst(b.mesh.position, b.def.color);
           scene.remove(b.mesh);
           boosts.splice(i, 1);
@@ -1464,44 +2527,113 @@
       STATE.spawnTimer -= dt;
       const interval = Math.max(0.45, 1.55 - STATE.level * 0.12);
       if (STATE.spawnTimer <= 0) {
-        STATE.spawnTimer = interval;
+        STATE.spawnTimer = STATE.boss ? interval * 2.2 : interval;
         spawnEnemy();
       }
 
       for (let i = enemies.length - 1; i >= 0; i--) {
         const e = enemies[i];
         e.mesh.position.z += e.speed * dt;
-        e.mesh.position.x = Math.max(
-          -BOUNDS.x,
-          Math.min(BOUNDS.x, e.baseX + Math.sin(STATE.time * e.swayFreq + e.phase) * e.swayAmp)
-        );
+
+        if (e.type === 'weaver') {
+          // Tissage rapide en zigzag
+          e.mesh.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, e.baseX + Math.sin(STATE.time * 4.2 + e.phase) * 4.2));
+          e.mesh.rotation.z = Math.cos(STATE.time * 4.2 + e.phase) * 0.55;
+        } else if (e.type === 'sniper') {
+          // Ralentit et se stabilise pour viser avant de tirer
+          if (e.mesh.position.z > -85 && e.mesh.position.z < -45) e.mesh.position.z -= e.speed * dt * 0.75;
+          e.mesh.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, e.baseX + Math.sin(STATE.time * e.swayFreq + e.phase) * e.swayAmp * 0.4));
+        } else if (e.type === 'carrier') {
+          e.mesh.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, e.baseX + Math.sin(STATE.time * e.swayFreq * 0.6 + e.phase) * e.swayAmp));
+          // Lache un mini-dronne de temps en temps
+          e.droneTimer = (e.droneTimer === undefined ? 2.5 : e.droneTimer) - dt;
+          if (e.droneTimer <= 0 && e.mesh.position.z > -120 && e.mesh.position.z < -25 && enemies.length < 14) {
+            e.droneTimer = 3.2;
+            const mg = new THREE.Group();
+            const mMat = new THREE.MeshStandardMaterial({ color: 0x2e4a3a, metalness: 0.6, roughness: 0.45 });
+            const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), mMat);
+            body.scale.set(1.3, 0.6, 1.6); mg.add(body);
+            const me = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.12, 0.1), new THREE.MeshBasicMaterial({ color: 0x69db7c }));
+            me.position.set(0, 0.05, 0.8); mg.add(me);
+            mg.position.set(e.mesh.position.x + (Math.random() < 0.5 ? -2.4 : 2.4), e.mesh.position.y - 1, e.mesh.position.z);
+            scene.add(mg);
+            enemies.push({
+              mesh: mg, type: 'mini', radius: 1.4, hp: 1,
+              speed: e.speed + 16, swayAmp: 1.6, swayFreq: 2.4,
+              phase: Math.random() * Math.PI * 2, baseX: mg.position.x,
+              shootTimer: 1.4 + Math.random()
+            });
+            AUDIO.enemySpecialShoot('carrier');
+          }
+        } else if (e.type === 'bomber') {
+          e.mesh.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, e.baseX + Math.sin(STATE.time * e.swayFreq + e.phase) * e.swayAmp));
+          // Lache une bombe roulante vers le joueur quand il est proche
+          e.bombTimer = (e.bombTimer === undefined ? 1.6 : e.bombTimer) - dt;
+          if (e.bombTimer <= 0 && e.mesh.position.z > -70 && e.mesh.position.z < -18) {
+            e.bombTimer = 2.6;
+            const bombMesh = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), new THREE.MeshStandardMaterial({ color: 0x5e3a1a, emissive: 0xff922b, emissiveIntensity: 0.35, metalness: 0.5, roughness: 0.5 }));
+            bombMesh.position.copy(e.mesh.position).add(new THREE.Vector3(0, -0.8, 1));
+            scene.add(bombMesh);
+            const bdir = new THREE.Vector3(droneState.x - bombMesh.position.x, droneState.y - bombMesh.position.y, -bombMesh.position.z).normalize();
+            enemyBolts.push({ mesh: bombMesh, vel: bdir.multiplyScalar(30 + STATE.level * 1.5), life: 4, big: true });
+            AUDIO.enemySpecialShoot('bomber');
+          }
+        } else {
+          e.mesh.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, e.baseX + Math.sin(STATE.time * e.swayFreq + e.phase) * e.swayAmp));
+          if (e.mesh.rotation.z !== 0) e.mesh.rotation.z *= 0.9;
+        }
 
         e.shootTimer -= dt;
         if (e.shootTimer <= 0 && e.mesh.position.z < -12 && e.mesh.position.z > -115) {
-          e.shootTimer = Math.max(0.65, 2.0 - STATE.level * 0.12);
-          const dir = new THREE.Vector3(
-            droneState.x - e.mesh.position.x,
-            droneState.y - e.mesh.position.y,
-            0 - e.mesh.position.z
-          ).normalize();
-          const bolt = new THREE.Mesh(
-            new THREE.SphereGeometry(0.42, 8, 8),
-            new THREE.MeshBasicMaterial({ color: 0xc92a2a })
-          );
-          bolt.position.copy(e.mesh.position);
-          scene.add(bolt);
-          enemyBolts.push({
-            mesh: bolt,
-            vel: dir.multiplyScalar(34 + STATE.level * 2.5),
-            life: 3.5
-          });
+          if (e.type === 'sniper') {
+            // Tir laser rapide et precis, vise directement le joueur
+            e.shootTimer = Math.max(1.5, 2.8 - STATE.level * 0.1);
+            const sdir = new THREE.Vector3(droneState.x - e.mesh.position.x, droneState.y - e.mesh.position.y, -e.mesh.position.z).normalize();
+            const sbolt = new THREE.Mesh(new THREE.SphereGeometry(0.3, 8, 8), new THREE.MeshBasicMaterial({ color: 0x4dabf7 }));
+            sbolt.scale.set(1, 1, 3.2);
+            sbolt.position.copy(e.mesh.position).add(new THREE.Vector3(0, 0, 2));
+            sbolt.lookAt(sbolt.position.clone().add(sdir));
+            scene.add(sbolt);
+            enemyBolts.push({ mesh: sbolt, vel: sdir.multiplyScalar(85 + STATE.level * 3), life: 2.2 });
+            AUDIO.enemySpecialShoot('sniper');
+          } else if (e.type === 'carrier') {
+            e.shootTimer = Math.max(1.8, 3.0 - STATE.level * 0.08);
+          } else if (e.type === 'bomber') {
+            e.shootTimer = Math.max(1.4, 2.4 - STATE.level * 0.08);
+            const bdir2 = new THREE.Vector3(droneState.x - e.mesh.position.x, droneState.y - e.mesh.position.y, -e.mesh.position.z).normalize();
+            const bbolt = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff922b }));
+            bbolt.position.copy(e.mesh.position);
+            scene.add(bbolt);
+            enemyBolts.push({ mesh: bbolt, vel: bdir2.multiplyScalar(34 + STATE.level * 2.5), life: 3.5 });
+            AUDIO.enemySpecialShoot('bomber');
+          } else {
+            e.shootTimer = Math.max(0.65, 2.0 - STATE.level * 0.12);
+            const dir = new THREE.Vector3(
+              droneState.x - e.mesh.position.x,
+              droneState.y - e.mesh.position.y,
+              0 - e.mesh.position.z
+            ).normalize();
+            const bolt = new THREE.Mesh(
+              new THREE.SphereGeometry(0.42, 8, 8),
+              new THREE.MeshBasicMaterial({ color: e.type === 'weaver' ? 0xd0a6ff : 0xc92a2a })
+            );
+            bolt.position.copy(e.mesh.position);
+            scene.add(bolt);
+            if (e.type === 'weaver') AUDIO.enemySpecialShoot('weaver'); else AUDIO.enemyShoot();
+            enemyBolts.push({
+              mesh: bolt,
+              vel: dir.multiplyScalar(34 + STATE.level * 2.5),
+              life: 3.5
+            });
+          }
         }
 
-        if (e.mesh.position.distanceTo(droneGroup.position) < 2.6) {
+        if (e.mesh.position.distanceTo(droneGroup.position) < (e.radius || 2.4) + 0.4) {
           spawnBurst(e.mesh.position, 0xe8590c);
+          if (e.type === 'bomber') { AUDIO.explodeBig(); STATE.shake = Math.max(STATE.shake, 0.8); }
           scene.remove(e.mesh);
           enemies.splice(i, 1);
-          applyDamage(20, 'COLLISION');
+          applyDamage(e.type === 'bomber' ? 30 : 20, 'COLLISION');
           continue;
         }
 
@@ -1519,17 +2651,25 @@
         b.life -= dt;
         let hit = false;
 
+        if (STATE.boss && b.mesh.position.distanceTo(STATE.boss.mesh.position) < 4.4) {
+          hit = true; spawnBurst(b.mesh.position, 0xffd43b); AUDIO.bossHit(); damageBoss(1 + STATE.garage.power);
+          if (!hit) {}
+        }
         for (let j = enemies.length - 1; j >= 0; j--) {
           const e = enemies[j];
-          if (b.mesh.position.distanceTo(e.mesh.position) < 2.4) {
+          if (b.mesh.position.distanceTo(e.mesh.position) < (e.radius || 2.4)) {
             hit = true;
-            e.hp--;
+            e.hp -= (1 + STATE.garage.power);
             if (e.hp <= 0) {
               spawnBurst(e.mesh.position, 0xe8590c);
+              if (e.type === 'carrier' || e.type === 'bomber') { spawnBurst(e.mesh.position, 0xffd43b); AUDIO.explodeBig(); STATE.shake = Math.max(STATE.shake, 0.7); }
               scene.remove(e.mesh);
               enemies.splice(j, 1);
               AUDIO.explode();
-              const pts = 100 + (STATE.level - 1) * 20;
+              registerKill();
+              addEnergum(e.type === 'carrier' ? 150 : (e.type === 'bomber' ? 80 : (e.type === 'sniper' ? 90 : (e.type === 'weaver' ? 70 : (e.type === 'tank' ? 60 : (e.type === 'fast' ? 40 : (e.type === 'mini' ? 15 : 25)))))));
+              STATE.shake = Math.max(STATE.shake, 0.25);
+              const pts = (e.type==='carrier'?500:(e.type==='sniper'?300:(e.type==='bomber'?280:(e.type==='weaver'?220:(e.type==='tank'?250:(e.type==='fast'?150:(e.type==='mini'?60:100))))))) + (STATE.level - 1) * 20;
               addScore(pts);
               showNotice(`+${pts}`, 0.8);
             }
@@ -1605,7 +2745,14 @@
     }
 
     window.onload = function () {
+      loadSavedPseudo();
+      loadGarage();
+      loadEnergum();
+      try { const ev = localStorage.getItem(ENV_KEY); if (ev === 'night' || ev === 'day') STATE.envMode = ev; } catch (e) {}
       initScene();
+      applyCustomization();
+      applyEnvironment(STATE.envMode);
+      refreshEnergumUI();
       initProtection();
       animate();
     };
